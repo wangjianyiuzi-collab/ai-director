@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 导演"
+  short_description: "与超级 AI 编剧协作，把剧本转为可拍分镜、视频生成提示词并逐镜验收"
+  default_prompt: "用 $ai-director 把这场戏拆为分镜和可直接使用的视频提示词，检查表演时长和连续性。"
