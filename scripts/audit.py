@@ -60,12 +60,18 @@ def audit(p):
         events = s.get("beats", [])
         if not events:
             review.append(name + " 缺表演预算")
+        if "keep_next" in s and type(s["keep_next"]) is not bool:
+            raise ValueError("keep_next 应为布尔值")
         for e in events:
+            if not isinstance(e.get("uses", []), list):
+                raise ValueError("uses 应为数组")
+            if not need(e.get("what")):
+                review.append(name + " 缺动作说明")
             start = num(e["at"])
             span = num(e["seconds"])
             stop = start + span
             if span <= 0 or stop > d + eps:
-                errors.append(name + " 动作或对白超时 " + e["what"])
+                errors.append(name + " 动作或对白超时 " + str(e.get("what", "")))
             if e.get("line") and not e.get("uses"):
                 review.append(name + " 未标注发声者")
             if e.get("line") and not e.get("identity"):
@@ -80,6 +86,8 @@ def audit(p):
                 if chars > span * num(p.get("cps", 4)) + eps:
                     review.append(name + " 对白偏紧，需试读")
             for k, v in e.get("identity", {}).items():
+                if k not in locks:
+                    review.append(name + " 身份未在 locks 登记 " + k)
                 if k in locks and v != locks[k]:
                     errors.append(name + " 声线或形象冲突 " + k)
         rows.append(f"{name} {a:06.2f}–{b:06.2f}  {s.get('action', '')}")
@@ -87,13 +95,20 @@ def audit(p):
         boundaries.append(b)
     if gap(last, total):
         errors.append("总时长不符")
-    if p.get("segments"):
+    if "segments" in p:
+        if not isinstance(p["segments"], list) or not p["segments"]:
+            raise ValueError("segments 应为非空数组")
+        lo, hi = map(num, p.get("range", [20, 30]))
+        if not lo or lo > hi:
+            raise ValueError("生成范围无效")
+        forbidden = [shot["end"] for shot in p["shots"][:-1] if shot.get("keep_next")]
         last = 0
         for j, b in enumerate(p["segments"], 1):
             b = num(b)
-            if b <= last or b > total or all(gap(b, x) for x in boundaries):
+            if b <= last or b > total + eps or all(gap(b, x) for x in boundaries):
                 errors.append(f"段{j} 切点不在镜尾")
-            lo, hi = p.get("range", [20, 30])
+            if any(not gap(b, x) for x in forbidden):
+                errors.append(f"段{j} 拆开了指定连拍镜头")
             if b - last < lo - eps or b - last > hi + eps:
                 errors.append(f"段{j} 生成时长越界")
             last = b
@@ -133,12 +148,14 @@ def audit(p):
             errors.append("已删走向或预测来源不足五种")
     else:
         review.append("局部片段，整集规则待核")
+    if "chars" in p and "prompt" not in p:
+        review.append("未提供正文，无法核查字数")
     if "prompt" in p:
         n = len(p["prompt"].strip())
         if "chars" in p and not p["chars"][0] <= n <= p["chars"][1]:
             errors.append(f"正文{n}字符越界")
         for tag in set(re.findall(r"@(?:图片|音频|视频)\s*\d+", p["prompt"])):
-            if tag.replace(" ", "") not in p.get("assets", []):
+            if re.sub(r"\s+", "", tag) not in p.get("assets", []):
                 errors.append("缺引用 " + tag)
     return dict(
         seconds=total,

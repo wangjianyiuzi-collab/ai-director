@@ -2,7 +2,18 @@
 
 把中文短剧从一句梗概或定稿推进到可拍分镜、视频生成提示词和逐镜验收。适合 Codex、Antigravity 及能加载 `SKILL.md` 的助手。可独立使用，也能与 `super-ai-scriptwriter` 交接。
 
-**先看 [《袖口》六镜提示词](references/example.md) 和 [同一场戏的时间预算](references/example.json)。** 女儿偷偷改父亲的西装。最后四秒，折袖用一秒，帘后一句话用两秒，剩一秒给两人回头。针没有落下，下一镜就从这里接。
+**先看《袖口》 · [完整提示词](references/long.md) / [精简对照](references/example.md) / [时间预算](references/example.json)**
+
+女儿偷偷改父亲的西装。最后四秒，折袖用一秒，帘后一句话用两秒，剩一秒给两人回头。针没有落下，下一镜就从这里接。
+
+## 按问题查方法
+
+|遇到的问题|可以直接用的资料|
+|---|---|
+|镜头写得很炫，观众看不清动作|[40 种运镜与失败替代拍法](references/camera.md) · [机位、灯光与声音](references/look.md)|
+|演员像在赶台词，笑点被剪没了|[微表演、群戏与喜剧](references/performance.md) · [八种剪法和时间算例](references/editing.md)|
+|不同平台对同一句提示词反应不同|[输入方式对照与返工](references/production.md) · [提示词改写](references/prompt.md)|
+|想减少生成次数又不能截断动作|[离线分段规划](references/check.md) · [样片复盘与成本表](references/review.md)|
 
 ## 安装
 
@@ -32,10 +43,12 @@ git clone https://github.com/wangjianyiuzi-collab/ai-director.git ~/.gemini/anti
 
 ```sh
 python3 scripts/audit.py references/example.json
+python3 scripts/plan.py references/example.json --seconds 8 10
 python3 tests/verify.py
+python3 tests/test_director.py
 ```
 
-样例应得到 24 秒、6 镜、零硬冲突，并保留整集待核提醒。复制 JSON，按[字段说明](references/check.md)替换自己的数据。也可执行 `python3 scripts/audit.py - < plan.json`。退出码 0 仍需看 review，1 表示检出冲突，2 表示输入错误。测试包括片段、模拟整集和 17 个反例。
+样例应得到 24 秒、6 镜、零硬冲突，并保留整集待核提醒。复制 JSON，按[字段说明](references/check.md)替换自己的数据。也可执行 `python3 scripts/audit.py - < plan.json`。退出码 0 仍需看 review，1 表示检出冲突，2 表示输入错误。第一套测试包含片段、模拟整集和 17 个反例。第二套测试核对长短稿、资源引用、边界约束和最少分段。分段示例把 24 秒排为三次 8 秒，输出累计切点 [8,16,24]。
 
 ## 工作流
 
