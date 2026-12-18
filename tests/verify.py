@@ -38,7 +38,7 @@ fail(
     lambda q: q["shots"][3]["beats"][0].update(identity={"女人声线": "男"}),
     "声线或形象冲突",
 )
-fail("跳过折袖", lambda q: q["shots"][5]["in"].update({"动作": "缝完"}), "连戏")
+fail("跳过折袖", lambda q: q["shots"][5]["in"].update({"右袖": "缝完"}), "连戏")
 fail(
     "跨场跳切",
     lambda q: (

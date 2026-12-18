@@ -32,7 +32,13 @@ class DirectorTests(unittest.TestCase):
             )
 
     def test_links(self):
-        for file in [ROOT / "README.md", ROOT / "SKILL.md", *REF.glob("*.md")]:
+        for file in [
+            ROOT / "README.md",
+            ROOT / "SKILL.md",
+            *REF.glob("*.md"),
+            *ROOT.glob("examples/*.md"),
+            *ROOT.glob("tests/*.md"),
+        ]:
             for link in re.findall(r"\]\(([^)]+)\)", file.read_text(encoding="utf8")):
                 if "://" not in link:
                     self.assertTrue((file.parent / link.split("#")[0]).exists(), link)

@@ -1,0 +1,1584 @@
+{
+  "title": "坏到几点",
+  "scope": "episode",
+  "duration": 96,
+  "segments": [
+    24,
+    48,
+    72,
+    96
+  ],
+  "style": "写实冷幽默《坏到几点》，16:9。下班前，写字楼门禁旁唯一的手机维修铺，柔和自然光。短发唐姐穿姜黄外套站画左，右手用黑手机，左手捏女儿画的绿树票。灰围裙师傅在右，柜台后有蓝布帘，帘边放两杯茶。镜头留在柜台临街一侧。电话里的许总只有声音。普通话同期声，无配乐、无字幕，屏幕不出现可读文字。",
+  "style_short": "16:9，写字楼门禁旁的维修铺，日光，写实冷幽默。左侧黄外套唐姐右手用黑机，左手持绿树票。右侧灰围裙师傅背后是蓝帘和两杯茶。普通话同期声，无配乐字幕，屏幕不出字。",
+  "style_en": "Daylight in the phone repair shop next to the office turnstile. Tang, in a mustard jacket on the left, has a black phone and a child's drawing of a tree. The repairman in grey stands on the right. A blue curtain and two cups behind him. Dry comedy. No readable text.",
+  "locks": {
+    "唐姐声线": "年轻女中音",
+    "师傅声线": "低缓年长男声",
+    "许总声线": "电话里语速偏快的男声",
+    "小周声线": "轻而迟疑的年轻女声"
+  },
+  "hook": {
+    "at": 2.7,
+    "what": "屏幕还亮着，她却要把手机修坏。",
+    "beat": "s1b2"
+  },
+  "emotion": [
+    {
+      "at": 5.5,
+      "what": "荒唐请求被当成常规业务。",
+      "beat": "s2b2"
+    },
+    {
+      "at": 22,
+      "what": "理由刚说完，怕接的电话来了。",
+      "beat": "s6b2"
+    },
+    {
+      "at": 39,
+      "what": "迟交会扣全组奖金，原本的请假变成甩锅。",
+      "beat": "s10b1"
+    },
+    {
+      "at": 51,
+      "what": "她按下挂断，抽屉里的铃声也停下。",
+      "beat": "s13b3"
+    },
+    {
+      "at": 70.6,
+      "what": "两人只隔半米，她却得听师傅在电话里替小周挡掉自己。",
+      "beat": "s18b4"
+    },
+    {
+      "at": 87,
+      "what": "唐姐把上司用来压人的两分钟还给他。",
+      "beat": "s22b1"
+    },
+    {
+      "at": 95,
+      "what": "观众得知小周已写好辞职信，唐姐并不知情。",
+      "beat": "s24b2"
+    }
+  ],
+  "turn": [
+    {
+      "at": 51,
+      "what": "唐姐准备把工作转给下属，刚拨通，响的却是维修柜里的手机。",
+      "beat": "s13b3"
+    },
+    {
+      "at": 70.6,
+      "what": "师傅接通后只对这位来电人说手机坏了。唐姐发现小周真正想躲的人是自己，改给许总回电。",
+      "beat": "s18b4"
+    }
+  ],
+  "wins": [
+    {
+      "gain": "唐姐带着演出票离店，没有再把加班转给小周。",
+      "cost": "她主动承担迟交的五百元并答应明早交图。",
+      "impact": "明早交图的责任仍在她身上。小周要决定还发不发辞职信。",
+      "gain_beat": "s23b2",
+      "cost_beat": "s20b2"
+    }
+  ],
+  "cliffhanger": "小周的辞职信还会发出去吗？",
+  "cliffhanger_beat": "s24b2",
+  "deleted": [
+    {
+      "plot": "师傅摔碎手机开出证明",
+      "origin": "模拟"
+    },
+    {
+      "plot": "女儿在电话里替妈妈求情",
+      "origin": "模拟"
+    },
+    {
+      "plot": "唐姐当场辞职赶去剧场",
+      "origin": "模拟"
+    },
+    {
+      "plot": "师傅冒充医生给老板打病假电话",
+      "origin": "模拟"
+    },
+    {
+      "plot": "上司发现是学校演出主动批假",
+      "origin": "模拟"
+    }
+  ],
+  "shots": [
+    {
+      "start": 0,
+      "end": 3.5,
+      "camera": "贴桌微距，一只亮屏的黑手机从画左滑进焦面，焦点停在指腹。后景玻璃映出同一栋楼的门禁闸机，压低反光，不遮手。",
+      "action": "唐姐用右手把手机往前一推，屏幕跟手指流畅地滑动。她开口时食指还压在屏幕上。话落，师傅手里的小刷子停下。",
+      "sound": "手机壳擦过防静电垫，刷毛的沙沙声突然停了。",
+      "short": "垫面特写，玻璃映着门禁。唐姐推来黑手机，指尖滑动，屏幕跟着翻页。",
+      "visual_en": "An illuminated phone slides in from the left. The repairman's cleaning brush stops mid-stroke.",
+      "beats": [
+        {
+          "id": "s1b1",
+          "at": 0,
+          "seconds": 0.3,
+          "what": "推手机",
+          "uses": [
+            "唐姐右手"
+          ]
+        },
+        {
+          "id": "s1b2",
+          "at": 0.3,
+          "seconds": 2.8,
+          "what": "压低声音，认真",
+          "uses": [
+            "唐姐嘴"
+          ],
+          "after": [
+            "s1b1"
+          ],
+          "speaker": "唐姐",
+          "line": "师傅，能把我手机修坏吗？",
+          "identity": {
+            "唐姐声线": "年轻女中音"
+          },
+          "reaction": "师傅手里小刷子停住，刷毛声断。"
+        },
+        {
+          "id": "s1b3",
+          "at": 3.1,
+          "seconds": 0.4,
+          "what": "停刷",
+          "uses": [
+            "师傅右手"
+          ],
+          "after": [
+            "s1b2"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "亮着，尚在唐姐手里",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "亮在桌上",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "entry_en": "The screen in Tang's hand is lit.",
+      "motion": "镜头贴着垫面，亮屏黑机被推过来。小刷子停在半空。",
+      "sound_short": ""
+    },
+    {
+      "start": 3.5,
+      "end": 7,
+      "camera": "贴着柜面抬到师傅半身，右上角留一只廉价挂钟。",
+      "action": "师傅先瞟挂钟，问得像在确认取件时间。唐姐准备好的解释卡住了，嘴还张着。背景有两杯刚泡好的茶。",
+      "sound": "秒针走过两格，没人笑。",
+      "short": "师傅瞟钟，像确认取件时间。",
+      "visual_en": "The repairman checks the clock without surprise. She blinks, mouth still open.",
+      "beats": [
+        {
+          "id": "s2b1",
+          "at": 0,
+          "seconds": 0.8,
+          "what": "看钟",
+          "uses": [
+            "师傅视线"
+          ]
+        },
+        {
+          "id": "s2b2",
+          "at": 0.8,
+          "seconds": 1.3,
+          "what": "平淡地问",
+          "uses": [
+            "师傅嘴"
+          ],
+          "after": [
+            "s2b1"
+          ],
+          "speaker": "师傅",
+          "line": "坏到几点？",
+          "identity": {
+            "师傅声线": "低缓年长男声"
+          },
+          "reaction": "她张着嘴愣了半拍。"
+        },
+        {
+          "id": "s2b3",
+          "at": 2.1,
+          "seconds": 1.4,
+          "what": "愣住，吸气",
+          "uses": [
+            "唐姐嘴"
+          ],
+          "after": [
+            "s2b2"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "亮在桌上",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "亮在桌上",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "entry_en": "Her working phone lies on the mat, screen up. The drawer is shut.",
+      "motion": "师傅侧眼看钟，神情平常。唐姐张嘴愣了半拍。",
+      "sound_short": "秒针两响。"
+    },
+    {
+      "start": 7,
+      "end": 12,
+      "camera": "切同侧过肩，唐姐的左手在下沿，脸留在清晰面内。",
+      "action": "她把左手里折皱的纸票摊平。纸上只画了一棵两条腿的小绿树。说到女儿时她没忍住笑，食指把折歪的树冠抹平。",
+      "sound": "门外放学的车铃一远一近。",
+      "short": "过肩看唐姐展开一张票，纸上画着长了两只脚的小绿树。",
+      "visual_en": "Over his shoulder, Tang unfolds a child's drawing of a green tree with two feet. Her face softens.",
+      "beats": [
+        {
+          "id": "s3b1",
+          "at": 0,
+          "seconds": 0.8,
+          "what": "摊平纸票",
+          "uses": [
+            "唐姐左手"
+          ]
+        },
+        {
+          "id": "s3b2",
+          "at": 0.8,
+          "seconds": 3.4,
+          "what": "笑了",
+          "uses": [
+            "唐姐嘴"
+          ],
+          "after": [
+            "s3b1"
+          ],
+          "speaker": "唐姐",
+          "line": "六点半。我闺女头一回上台。",
+          "identity": {
+            "唐姐声线": "年轻女中音"
+          },
+          "reaction": "她把树冠的折痕抹平。"
+        },
+        {
+          "id": "s3b3",
+          "at": 4.2,
+          "seconds": 0.8,
+          "what": "抹平树冠",
+          "uses": [
+            "唐姐左手"
+          ],
+          "after": [
+            "s3b2"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "亮在桌上",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "亮在桌上",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "entry_en": "Her working phone lies on the mat, screen up. The drawer is shut.",
+      "motion": "过肩看她展开画着小树的票。她说起女儿时忍不住笑，压平折角。",
+      "sound_short": "车铃渐近。"
+    },
+    {
+      "start": 12,
+      "end": 15,
+      "camera": "固定双人中景，黑手机在中间，蓝帘的边角留在后方。",
+      "action": "师傅把手机调了个方向，侧边按键朝向她。她看懂他的意思，抢在他按下去之前用指腹盖住按键。",
+      "sound": "一声短促的指甲碰壳声。",
+      "short": "双人中景。师傅把关机键转向她。",
+      "visual_en": "In a two-shot, he points to the power button. Her fingertip covers it before he can press.",
+      "beats": [
+        {
+          "id": "s4b1",
+          "at": 0,
+          "seconds": 0.7,
+          "what": "转动手机",
+          "uses": [
+            "师傅右手"
+          ]
+        },
+        {
+          "id": "s4b2",
+          "at": 0.7,
+          "seconds": 1.6,
+          "what": "不解",
+          "uses": [
+            "师傅嘴"
+          ],
+          "after": [
+            "s4b1"
+          ],
+          "speaker": "师傅",
+          "line": "那你关机呗。",
+          "identity": {
+            "师傅声线": "低缓年长男声"
+          },
+          "reaction": "她赶紧盖住按键。"
+        },
+        {
+          "id": "s4b3",
+          "at": 2.3,
+          "seconds": 0.7,
+          "what": "盖住按键",
+          "uses": [
+            "唐姐右手"
+          ],
+          "after": [
+            "s4b2"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "亮在桌上",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "亮在桌上",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "entry_en": "Her working phone lies on the mat, screen up. The drawer is shut.",
+      "motion": "师傅把侧键朝向她，她伸手护住。",
+      "sound_short": "指甲磕到手机壳。"
+    },
+    {
+      "start": 15,
+      "end": 20,
+      "camera": "切她的平视近景，不推不摇。",
+      "action": "唐姐先点点自己，再指向手机，说到最后三个字时认真把手往回一收。师傅收起刷子，郑重地点了一下头。",
+      "sound": "末尾一小段安静，让师傅的点头落地。",
+      "short": "近景。唐姐先指自己再指手机。",
+      "visual_en": "Tang points to herself, then to the phone. He gives the matter a solemn nod.",
+      "beats": [
+        {
+          "id": "s5b1",
+          "at": 0,
+          "seconds": 4.1,
+          "what": "像在解释一道简单的算术题",
+          "uses": [
+            "唐姐嘴"
+          ],
+          "speaker": "唐姐",
+          "line": "关机是我不接。坏了，是我接不了。",
+          "identity": {
+            "唐姐声线": "年轻女中音"
+          },
+          "after": [
+            "s4b3"
+          ],
+          "reaction": "话落，师傅郑重地点头。"
+        },
+        {
+          "id": "s5b2",
+          "at": 4.1,
+          "seconds": 0.9,
+          "what": "点头",
+          "uses": [
+            "师傅头"
+          ],
+          "after": [
+            "s5b1"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "亮在桌上",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "亮在桌上",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "entry_en": "Her working phone lies on the mat, screen up. The drawer is shut.",
+      "motion": "唐姐先点自己再指黑机，师傅郑重点头。",
+      "sound_short": ""
+    },
+    {
+      "start": 20,
+      "end": 24,
+      "camera": "硬切手机特写。屏幕的冷光照到她悬在上面的指尖，移焦至她的眼睛。",
+      "action": "黑手机突然在柜台上挪动。唐姐的笑一下消失。她看了眼票，右手抄起手机接通，贴到右耳。",
+      "sound": "黑机是连续短震，接听时停。",
+      "short": "手机震动，她看了眼票，接通贴到右耳。",
+      "visual_en": "The black phone vibrates across the mat. She looks at her ticket, then answers at her right ear.",
+      "beats": [
+        {
+          "id": "s6b1",
+          "at": 0,
+          "seconds": 0.8,
+          "what": "黑机振动",
+          "uses": [
+            "黑机"
+          ]
+        },
+        {
+          "id": "s6b2",
+          "at": 0.8,
+          "seconds": 1.6,
+          "what": "笑容消失，望向票",
+          "uses": [
+            "唐姐视线"
+          ],
+          "after": [
+            "s6b1"
+          ]
+        },
+        {
+          "id": "s6b3",
+          "at": 2.4,
+          "seconds": 1.6,
+          "what": "接通贴耳",
+          "uses": [
+            "唐姐右手"
+          ],
+          "after": [
+            "s6b2"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "亮在桌上",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "贴在右耳，许总已接通",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "entry_en": "Her working phone lies on the mat, screen up. The drawer is shut.",
+      "motion": "黑机震得沿桌面位移。她看票，抄起手机接通，贴在右耳。",
+      "sound_short": "黑机只震不响。"
+    },
+    {
+      "start": 24,
+      "end": 28,
+      "camera": "中近景从唐姐右肩外向左侧移，再顺着柜台边缘轻轻下摇，到蓝帘下露出一只白鞋尖时停住。师傅的黑布鞋始终在外面。",
+      "action": "唐姐背向柜台半转身，听见熟悉的开场白就闭了下眼。帘缝里那只鞋往里退，师傅佯装整理刷子。",
+      "sound": "男声贴近右耳，略有电话压缩感。店里两人都不对口型。",
+      "short": "她侧身听，店里两人都闭着嘴。",
+      "visual_en": "She turns slightly away. The camera tilts down to a white shoe retreating under the curtain. His black shoes stay put.",
+      "beats": [
+        {
+          "id": "s7b1",
+          "at": 0,
+          "seconds": 0.5,
+          "what": "侧转",
+          "uses": [
+            "唐姐肩"
+          ]
+        },
+        {
+          "id": "s7b2",
+          "at": 0.5,
+          "seconds": 2.6,
+          "what": "电话里，语气熟络",
+          "uses": [
+            "许总嘴"
+          ],
+          "after": [
+            "s7b1"
+          ],
+          "speaker": "许总",
+          "line": "小唐，我就占你两分钟。",
+          "identity": {
+            "许总声线": "电话里语速偏快的男声"
+          },
+          "reaction": "镜头下摇，蓝帘下露出白鞋尖，随即缩回。"
+        },
+        {
+          "id": "s7b3",
+          "at": 3.1,
+          "seconds": 0.9,
+          "what": "鞋尖缩回",
+          "uses": [
+            "帘后鞋"
+          ],
+          "after": [
+            "s7b2"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "贴在右耳，许总已接通",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "贴在右耳，许总已接通",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "entry_en": "The phone is at Tang's right ear. The drawer is shut.",
+      "motion": "镜头从肩侧下摇到帘边，多出一只白鞋尖，很快缩回。",
+      "sound_short": ""
+    },
+    {
+      "start": 28.0,
+      "end": 32.0,
+      "camera": "切到她背后朝下看手。电话留在右上角，票面小树占画左。",
+      "action": "她左手拇指在小树上停住，无意识地把刚抹平的折痕重新捏了出来。",
+      "sound": "许总仍在电话里，后方传来一次敲键盘的声音。",
+      "short": "过肩俯拍她手里的票。",
+      "visual_en": "Over her shoulder, her thumb slowly creases the freshly smoothed tree drawing.",
+      "beats": [
+        {
+          "id": "s8b1",
+          "at": 0,
+          "seconds": 3.5,
+          "what": "电话里，说得很顺口",
+          "uses": [
+            "许总嘴"
+          ],
+          "speaker": "许总",
+          "line": "客户要换张主图，你回趟公司。",
+          "identity": {
+            "许总声线": "电话里语速偏快的男声"
+          },
+          "reaction": "她把小树又捏皱了。"
+        },
+        {
+          "id": "s8b2",
+          "at": 3.5,
+          "seconds": 0.5,
+          "what": "折痕加深",
+          "uses": [
+            "唐姐左手"
+          ],
+          "after": [
+            "s8b1"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "贴在右耳，许总已接通",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "贴在右耳，许总已接通",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "entry_en": "The phone is at Tang's right ear. The drawer is shut.",
+      "motion": "过肩俯拍，她把纸上的绿树又捏皱了。",
+      "sound_short": "听筒那端传来敲键声。"
+    },
+    {
+      "start": 32.0,
+      "end": 36.0,
+      "camera": "切回同侧面部近景。唐姐仍在左边，给她看向门口的方向留白。",
+      "action": "她朝店门挪了半步，像已经要往外走。说到最后两个字，她的脚又停住了。",
+      "sound": "普通说话声，没说完便收住，不再补完句子。",
+      "short": "近景，她向门口挪出半步。",
+      "visual_en": "She takes half a step toward the door and stops, still holding the phone to her ear.",
+      "beats": [
+        {
+          "id": "s9b1",
+          "at": 0,
+          "seconds": 0.5,
+          "what": "挪步",
+          "uses": [
+            "唐姐脚"
+          ]
+        },
+        {
+          "id": "s9b2",
+          "at": 0.5,
+          "seconds": 3.5,
+          "what": "试着提醒，尾音被打断",
+          "uses": [
+            "唐姐嘴"
+          ],
+          "after": [
+            "s9b1"
+          ],
+          "speaker": "唐姐",
+          "line": "许总，我跟您请过假了，今天……",
+          "identity": {
+            "唐姐声线": "年轻女中音"
+          }
+        }
+      ],
+      "in": {
+        "黑手机": "贴在右耳，许总已接通",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "贴在右耳，许总已接通",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "entry_en": "The phone is at Tang's right ear. The drawer is shut.",
+      "motion": "她往门口迈半步，忽然停住，话没说完。",
+      "sound_short": ""
+    },
+    {
+      "start": 36.0,
+      "end": 41.0,
+      "camera": "切师傅一侧的中景，唐姐背影虚在左边。师傅的左手刚好搭在抽屉把手旁。",
+      "action": "提到小周时师傅先看蓝帘，接着把手从抽屉上移开。唐姐没有回头。",
+      "sound": "男声从上个镜头的尾音处接进来，仍然来自电话。",
+      "short": "师傅左手搭着抽屉把手。",
+      "visual_en": "On hearing the name, the repairman looks at the curtain and takes his hand off the drawer pull.",
+      "beats": [
+        {
+          "id": "s10b1",
+          "at": 0,
+          "seconds": 4,
+          "what": "电话里，语速不变",
+          "uses": [
+            "许总嘴"
+          ],
+          "speaker": "许总",
+          "line": "那就找小周。晚交扣你们组五百。",
+          "identity": {
+            "许总声线": "电话里语速偏快的男声"
+          },
+          "reaction": "师傅瞟一眼蓝帘，手从把手撤开。"
+        },
+        {
+          "id": "s10b2",
+          "at": 4,
+          "seconds": 1,
+          "what": "手离开把手",
+          "uses": [
+            "师傅左手"
+          ],
+          "after": [
+            "s10b1"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "贴在右耳，许总已接通",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "贴在右耳，许总已接通",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "entry_en": "The phone is at Tang's right ear. The drawer is shut.",
+      "motion": "师傅朝帘子看了一眼，把手从抽屉把手旁撤走。",
+      "sound_short": ""
+    },
+    {
+      "start": 41,
+      "end": 45,
+      "camera": "侧面松近景，焦点由唐姐嘴角落到右手拇指。",
+      "action": "她几乎是条件反射地点头，说完才把手机从耳边挪开。拇指连按两次，结束原来那通电话，又拨出下一通。",
+      "sound": "按键音只留最后一声。",
+      "short": "唐姐下意识点头。",
+      "visual_en": "She nods automatically, takes the phone off her ear, ends one call and starts another.",
+      "beats": [
+        {
+          "id": "s11b1",
+          "at": 0,
+          "seconds": 1.7,
+          "what": "脱口而出",
+          "uses": [
+            "唐姐嘴"
+          ],
+          "speaker": "唐姐",
+          "line": "行，我找小周。",
+          "identity": {
+            "唐姐声线": "年轻女中音"
+          },
+          "reaction": "她挂断这通电话，拨给小周。"
+        },
+        {
+          "id": "s11b2",
+          "at": 1.7,
+          "seconds": 0.8,
+          "what": "挂断上司电话",
+          "uses": [
+            "唐姐右手"
+          ],
+          "after": [
+            "s11b1"
+          ]
+        },
+        {
+          "id": "s11b3",
+          "at": 2.5,
+          "seconds": 1.5,
+          "what": "拨小周",
+          "uses": [
+            "唐姐右手"
+          ],
+          "after": [
+            "s11b2"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "贴在右耳，许总已接通",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "握在手上，正在拨给小周",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "entry_en": "The phone is at Tang's right ear. The drawer is shut.",
+      "motion": "她点头，拿开贴耳的手机，拇指挂断又拨了一个号码。",
+      "sound_short": "最后一声按键音。"
+    },
+    {
+      "start": 45,
+      "end": 48,
+      "camera": "不移动机位。唐姐在近处抬头，景深后方的柜台边有一串小螺丝轻颤。",
+      "action": "唐姐正要把手机举回右耳，突然停在下巴旁。她先低头看自己的黑手机，又循声望向柜台下。",
+      "sound": "抽屉里传来闷闷的三音口哨铃，来自画右低处，隔着木板。黑机没有振动。",
+      "short": "三音口哨铃从抽屉里传来。唐姐抬到一半的手停住。",
+      "visual_en": "Her black phone stops halfway to her ear. Tiny screws tremble on the counter. She looks down to the right.",
+      "beats": [
+        {
+          "id": "s12b1",
+          "at": 0,
+          "seconds": 0.6,
+          "what": "抽屉中铃声响起",
+          "uses": [
+            "橙机"
+          ]
+        },
+        {
+          "id": "s12b2",
+          "at": 0.6,
+          "seconds": 0.9,
+          "what": "停手，检查黑机",
+          "uses": [
+            "唐姐右手"
+          ],
+          "after": [
+            "s12b1"
+          ]
+        },
+        {
+          "id": "s12b3",
+          "at": 1.5,
+          "seconds": 1.5,
+          "what": "循声找抽屉",
+          "uses": [
+            "唐姐视线"
+          ],
+          "after": [
+            "s12b2"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "握在手上，正在拨给小周",
+        "抽屉": "合着",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "握在手上，正在拨给小周",
+        "抽屉": "合着，里面传出口哨铃",
+        "蓝帘": "合着"
+      },
+      "entry_en": "She has just dialled a new number. The drawer is shut.",
+      "motion": "黑机抬到一半，她像听见什么，视线移到右下方。柜台上的螺丝轻颤。",
+      "sound_short": "铃声隔着木板，黑机无声。",
+      "exit_short": "抽屉仍关着。"
+    },
+    {
+      "start": 48,
+      "end": 52,
+      "camera": "从抽屉侧面低机位拍开合，保持画左唐姐手中的黑机和画右抽屉里的橙机能同时辨认。",
+      "action": "师傅拉开抽屉。一部挂小鱼坠的橙色手机屏幕朝下振动。唐姐用右手拇指按掉自己那通电话。小鱼尾巴立刻不动了。",
+      "sound": "抽屉拉开时同一支口哨变亮，按断的那一瞬间戛然而止，只剩滑轨轻响。",
+      "short": "低机位。抽屉拉开，橙机面朝下振动，小鱼坠直跳。画左唐姐按断黑机，画右小鱼和铃声同时停。",
+      "visual_en": "A drawer slides open on the right. A face-down orange phone vibrates. Tang taps her black phone on the left. The fish charm on the orange case stops instantly.",
+      "beats": [
+        {
+          "id": "s13b1",
+          "at": 0,
+          "seconds": 1.5,
+          "what": "拉开抽屉",
+          "uses": [
+            "师傅左手"
+          ],
+          "after": [
+            "s12b3"
+          ]
+        },
+        {
+          "id": "s13b2",
+          "at": 1.5,
+          "seconds": 1,
+          "what": "看清小鱼吊坠",
+          "uses": [
+            "唐姐视线"
+          ],
+          "after": [
+            "s13b1"
+          ]
+        },
+        {
+          "id": "s13b3",
+          "at": 2.5,
+          "seconds": 0.7,
+          "what": "挂断，铃声同步停",
+          "uses": [
+            "唐姐右手"
+          ],
+          "after": [
+            "s13b2"
+          ]
+        },
+        {
+          "id": "s13b4",
+          "at": 3.2,
+          "seconds": 0.8,
+          "what": "目光停在小鱼上",
+          "uses": [
+            "唐姐视线"
+          ],
+          "after": [
+            "s13b3"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "握在手上，正在拨给小周",
+        "抽屉": "合着，里面传出口哨铃",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "在唐姐手中，已挂断",
+        "抽屉": "开着，橙机屏幕朝下，铃停",
+        "蓝帘": "合着"
+      },
+      "entry_en": "Tang holds the black phone on the left. The closed drawer on the right is rattling.",
+      "motion": "低机位固定。抽屉拉开，橙机面朝下振动，小鱼坠直跳。唐姐按断黑机的瞬间，小鱼也停住。",
+      "sound_short": ""
+    },
+    {
+      "start": 52,
+      "end": 56,
+      "camera": "从抽屉边缘朝唐姐缓抬，画面只跟她一次抬眼。",
+      "action": "她认出那只小鱼，左手捏着纸票靠近抽屉却没碰手机，望向师傅。师傅看向帘子，又把目光收回来。",
+      "sound": "女声比接上司电话时轻。",
+      "short": "她认出小鱼，抬眼。",
+      "visual_en": "She recognizes the fish charm, keeps her fingers clear of it and looks up.",
+      "beats": [
+        {
+          "id": "s14b1",
+          "at": 0,
+          "seconds": 0.5,
+          "what": "认出挂件",
+          "uses": [
+            "唐姐视线"
+          ]
+        },
+        {
+          "id": "s14b2",
+          "at": 0.5,
+          "seconds": 3,
+          "what": "吃惊，小声问",
+          "uses": [
+            "唐姐嘴"
+          ],
+          "after": [
+            "s14b1"
+          ],
+          "speaker": "唐姐",
+          "line": "小周的手机怎么在您这儿？",
+          "identity": {
+            "唐姐声线": "年轻女中音"
+          },
+          "reaction": "师傅看向蓝帘，避开她的目光。"
+        },
+        {
+          "id": "s14b3",
+          "at": 3.5,
+          "seconds": 0.5,
+          "what": "避开她的目光",
+          "uses": [
+            "师傅视线"
+          ],
+          "after": [
+            "s14b2"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "在唐姐手中，已挂断",
+        "抽屉": "开着，橙机屏幕朝下，铃停",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "在唐姐手中，已挂断",
+        "抽屉": "开着，橙机屏幕朝下，铃停",
+        "蓝帘": "合着"
+      },
+      "entry_en": "The orange phone lies face down in the open drawer. Its fish charm has stopped moving.",
+      "motion": "唐姐认出小鱼，抬眼看师傅，指尖没有接触手机。",
+      "sound_short": ""
+    },
+    {
+      "start": 56,
+      "end": 61,
+      "camera": "机位落在柜台另一端，仍在临街一侧。师傅在画右，唐姐的脸留在画面左边缘。",
+      "action": "师傅用手指轻轻压住小鱼尾巴，说到最后几个字才抬眼看她。她把捏着票的左手从抽屉边缩了回去。",
+      "sound": "镜头不抢话，停顿放在两句之间。",
+      "short": "师傅按住小鱼。",
+      "visual_en": "He steadies the fish charm with a fingertip and looks up. Tang withdraws her hand.",
+      "beats": [
+        {
+          "id": "s15b1",
+          "at": 0,
+          "seconds": 0.6,
+          "what": "指尖轻按吊坠",
+          "uses": [
+            "师傅左手"
+          ]
+        },
+        {
+          "id": "s15b2",
+          "at": 0.6,
+          "seconds": 4,
+          "what": "平声，末尾才看她",
+          "uses": [
+            "师傅嘴"
+          ],
+          "after": [
+            "s15b1"
+          ],
+          "speaker": "师傅",
+          "line": "她也想修坏。就想坏给一个人。",
+          "identity": {
+            "师傅声线": "低缓年长男声"
+          },
+          "reaction": "唐姐收回捏票的手。"
+        },
+        {
+          "id": "s15b3",
+          "at": 4.6,
+          "seconds": 0.4,
+          "what": "手缩回",
+          "uses": [
+            "唐姐左手"
+          ],
+          "after": [
+            "s15b2"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "在唐姐手中，已挂断",
+        "抽屉": "开着，橙机屏幕朝下，铃停",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "在唐姐手中，已挂断",
+        "抽屉": "开着，橙机屏幕朝下，铃停",
+        "蓝帘": "合着"
+      },
+      "entry_en": "The orange phone lies face down in the open drawer. Its fish charm has stopped moving.",
+      "motion": "师傅按住小鱼，头两秒低眼，最后才看向唐姐。她把手收回去。",
+      "sound_short": ""
+    },
+    {
+      "start": 61,
+      "end": 64,
+      "camera": "唐姐平视近景，右侧留着师傅的一小段衣角。",
+      "action": "她打算笑一笑，嘴角只抬了一边。问完没有移开视线。",
+      "sound": "留出问完后没人接话的一瞬。",
+      "short": "唐姐挤出点笑。",
+      "visual_en": "One corner of her mouth rises in an uncertain smile. She waits.",
+      "beats": [
+        {
+          "id": "s16b1",
+          "at": 0,
+          "seconds": 0.5,
+          "what": "勉强笑",
+          "uses": [
+            "唐姐嘴"
+          ]
+        },
+        {
+          "id": "s16b2",
+          "at": 0.5,
+          "seconds": 2,
+          "what": "放轻声音",
+          "uses": [
+            "唐姐嘴"
+          ],
+          "after": [
+            "s16b1"
+          ],
+          "speaker": "唐姐",
+          "line": "她说是谁了吗？",
+          "identity": {
+            "唐姐声线": "年轻女中音"
+          }
+        },
+        {
+          "id": "s16b3",
+          "at": 2.5,
+          "seconds": 0.5,
+          "what": "等人回答",
+          "uses": [
+            "唐姐视线"
+          ],
+          "after": [
+            "s16b2"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "在唐姐手中，已挂断",
+        "抽屉": "开着，橙机屏幕朝下，铃停",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "在唐姐手中，已挂断",
+        "抽屉": "开着，橙机屏幕朝下，铃停",
+        "蓝帘": "合着"
+      },
+      "entry_en": "The orange phone lies face down in the open drawer. Its fish charm has stopped moving.",
+      "motion": "她勉强挤出点笑，等他答复。",
+      "sound_short": "问完没人接话。"
+    },
+    {
+      "start": 64,
+      "end": 67,
+      "camera": "过肩回到两部手机，手不交叉。",
+      "action": "师傅不作解释，把橙机翻过来，屏幕仍黑。唐姐的右手拇指停在黑机上。",
+      "sound": "橙机壳和木板轻轻一碰。",
+      "short": "同侧过肩。他翻正橙机，屏幕仍暗。",
+      "visual_en": "He turns the orange phone face up inside the open drawer. Its screen is dark.",
+      "beats": [
+        {
+          "id": "s17b1",
+          "at": 0,
+          "seconds": 1.3,
+          "what": "翻正橙机",
+          "uses": [
+            "师傅右手"
+          ],
+          "after": [
+            "s16b3"
+          ]
+        },
+        {
+          "id": "s17b2",
+          "at": 1.3,
+          "seconds": 1.5,
+          "what": "轻声提醒",
+          "uses": [
+            "师傅嘴"
+          ],
+          "after": [
+            "s17b1"
+          ],
+          "speaker": "师傅",
+          "line": "你再拨一次。",
+          "identity": {
+            "师傅声线": "低缓年长男声"
+          },
+          "reaction": "她拇指悬在黑机上。"
+        },
+        {
+          "id": "s17b3",
+          "at": 2.8,
+          "seconds": 0.2,
+          "what": "准备重拨",
+          "uses": [
+            "唐姐右手"
+          ],
+          "after": [
+            "s17b2"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "在唐姐手中，已挂断",
+        "抽屉": "开着，橙机屏幕朝下，铃停",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "在唐姐手中，已挂断",
+        "抽屉": "开着，橙机屏幕朝上，未亮",
+        "蓝帘": "合着"
+      },
+      "keep_next": true,
+      "entry_en": "The orange phone lies face down in the open drawer. Its fish charm has stopped moving.",
+      "motion": "师傅把橙机翻到正面，屏幕朝上仍暗。唐姐拇指悬在黑机上。",
+      "sound_short": ""
+    },
+    {
+      "start": 67,
+      "end": 72,
+      "camera": "柜台同侧，锁定双人中近景。左下角黑机，右下角橙机，师傅俯身刚好能看见唐姐。两张脸与两部手机同时清楚。",
+      "action": "唐姐点重拨。橙机亮起，师傅当着她的面点接听，俯身对着橙机说话，眼睛却直看着她。话落，两人隔着半米对视。唐姐的笑一点点没了，拇指按断电话。",
+      "sound": "同一支三音口哨，接通就停。师傅的声音只听一遍。最后留足 1.3 秒让唐姐听懂，不接笑声。",
+      "short": "固定双人中近景。她重拨，橙机亮起，三音铃又响。他当面点接听，铃停。",
+      "visual_en": "Locked two-shot across the counter. Tang taps redial. The orange screen lights up. He taps to answer and speaks into it, looking straight at her. She stops smiling and ends the call.",
+      "beats": [
+        {
+          "id": "s18b1",
+          "at": 0,
+          "seconds": 0.6,
+          "what": "再拨小周",
+          "uses": [
+            "唐姐右手"
+          ],
+          "after": [
+            "s17b3"
+          ]
+        },
+        {
+          "id": "s18b2",
+          "at": 0.6,
+          "seconds": 0.8,
+          "what": "橙机亮起并响铃",
+          "uses": [
+            "橙机"
+          ],
+          "after": [
+            "s18b1"
+          ]
+        },
+        {
+          "id": "s18b3",
+          "at": 1.4,
+          "seconds": 0.6,
+          "what": "按下接听，铃停",
+          "uses": [
+            "师傅右手"
+          ],
+          "after": [
+            "s18b2"
+          ]
+        },
+        {
+          "id": "s18b4",
+          "at": 2,
+          "seconds": 1.7,
+          "what": "眼看她，对橙机郑重地说",
+          "uses": [
+            "师傅嘴"
+          ],
+          "after": [
+            "s18b3"
+          ],
+          "speaker": "师傅",
+          "line": "她手机坏了。",
+          "identity": {
+            "师傅声线": "低缓年长男声"
+          },
+          "reaction": "对视1.3秒，她收起笑，最后0.6秒同时挂断。"
+        },
+        {
+          "id": "s18b5",
+          "at": 3.7,
+          "seconds": 1.3,
+          "what": "对视，笑意退掉",
+          "uses": [
+            "唐姐嘴"
+          ],
+          "after": [
+            "s18b4"
+          ]
+        },
+        {
+          "id": "s18b6",
+          "at": 4.4,
+          "seconds": 0.6,
+          "what": "拇指挂断第二次呼叫",
+          "uses": [
+            "唐姐右手"
+          ],
+          "after": [
+            "s18b4"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "在唐姐手中，已挂断",
+        "抽屉": "开着，橙机屏幕朝上，未亮",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "在唐姐手中，已挂断",
+        "抽屉": "开着，橙机正面朝上，屏幕熄灭",
+        "蓝帘": "合着"
+      },
+      "entry_en": "The orange phone is face up, still dark.",
+      "motion": "两部手机同框。她重拨，橙机亮起，他当面按接听，俯身冲着橙机说话，眼睛望着她。她笑意退掉，挂断。",
+      "sound_short": "只听一遍人声。",
+      "exit_short": "橙机朝上熄屏。"
+    },
+    {
+      "start": 72,
+      "end": 75,
+      "camera": "从柜台看她的侧面，定住两部手机的位置。",
+      "action": "唐姐捏平那张票，回拨许总，把黑手机贴到右耳。师傅退后半步，不催她。",
+      "sound": "接通前留一短声回铃，橙机始终安静。",
+      "short": "她低头看票，回拨许总。橙机没亮也没响。",
+      "visual_en": "She flattens the drawing and returns a different call. The phone in the drawer stays dark.",
+      "beats": [
+        {
+          "id": "s19b1",
+          "at": 0,
+          "seconds": 0.8,
+          "what": "看绿树票",
+          "uses": [
+            "唐姐视线"
+          ]
+        },
+        {
+          "id": "s19b2",
+          "at": 0.8,
+          "seconds": 1,
+          "what": "回拨许总",
+          "uses": [
+            "唐姐右手"
+          ],
+          "after": [
+            "s19b1"
+          ]
+        },
+        {
+          "id": "s19b3",
+          "at": 1.8,
+          "seconds": 1.2,
+          "what": "等待接通",
+          "uses": [
+            "黑机"
+          ],
+          "after": [
+            "s19b2"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "在唐姐手中，已挂断",
+        "抽屉": "开着，橙机正面朝上，屏幕熄灭",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "贴在唐姐右耳，许总已接通",
+        "抽屉": "开着，橙机正面朝上，屏幕熄灭",
+        "蓝帘": "合着"
+      },
+      "entry_en": "Both calls have ended. The orange phone lies dark in the open drawer.",
+      "motion": "她低头看票，又拨了一个号码，抽屉里的橙机始终没亮。",
+      "sound_short": "回铃一声。"
+    },
+    {
+      "start": 75,
+      "end": 80,
+      "camera": "与开场相同方向，缓慢前移到唐姐胸像。",
+      "action": "唐姐把票往掌心里收了一下，说到五百时手指停住。她这次没有说对不起。说完直起身。",
+      "sound": "保持安静，女声稳住最后三个字。",
+      "short": "缓推。她说到五百时攥紧票。",
+      "visual_en": "A slow push toward Tang as her fingers tighten around the paper. She straightens her shoulders.",
+      "beats": [
+        {
+          "id": "s20b1",
+          "at": 0,
+          "seconds": 0.4,
+          "what": "握票",
+          "uses": [
+            "唐姐左手"
+          ]
+        },
+        {
+          "id": "s20b2",
+          "at": 0.4,
+          "seconds": 4,
+          "what": "不再试探",
+          "uses": [
+            "唐姐嘴"
+          ],
+          "after": [
+            "s20b1"
+          ],
+          "speaker": "唐姐",
+          "line": "许总，图我明早交。五百扣我的。",
+          "identity": {
+            "唐姐声线": "年轻女中音"
+          },
+          "reaction": "她挺直肩膀。"
+        },
+        {
+          "id": "s20b3",
+          "at": 4.4,
+          "seconds": 0.6,
+          "what": "挺直肩膀",
+          "uses": [
+            "唐姐肩"
+          ],
+          "after": [
+            "s20b2"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "贴在唐姐右耳，许总已接通",
+        "抽屉": "开着，橙机正面朝上，屏幕熄灭",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "贴在唐姐右耳，许总已接通",
+        "抽屉": "开着，橙机正面朝上，屏幕熄灭",
+        "蓝帘": "合着"
+      },
+      "entry_en": "The phone is back at Tang's right ear. The orange phone stays dark.",
+      "motion": "缓慢推近。她握紧票，肩背挺直。",
+      "sound_short": ""
+    },
+    {
+      "start": 80,
+      "end": 84,
+      "camera": "蓝帘特写，帘边两杯茶一前一后。唐姐虚在画面左缘，耳朵贴紧电话。",
+      "action": "蓝帘缝里伸出一只手，想拿茶。电话里又提到小周。唐姐抬起眼睛，那只手一下缩了回去。",
+      "sound": "主观听见电话里的男声，清晰度与前一次相同。不要让帘后人对口型。",
+      "short": "帘后伸出一只手去拿茶。",
+      "visual_en": "A hand reaches for a cup from behind the curtain, then retreats when Tang looks up.",
+      "beats": [
+        {
+          "id": "s21b1",
+          "at": 0,
+          "seconds": 0.5,
+          "what": "手触杯把",
+          "uses": [
+            "小周手"
+          ]
+        },
+        {
+          "id": "s21b2",
+          "at": 0.5,
+          "seconds": 2.9,
+          "what": "电话里，稍显不耐烦",
+          "uses": [
+            "许总嘴"
+          ],
+          "after": [
+            "s21b1"
+          ],
+          "speaker": "许总",
+          "line": "你让小周弄一下不就完了？",
+          "identity": {
+            "许总声线": "电话里语速偏快的男声"
+          },
+          "reaction": "唐姐抬眼，手缩了回去。"
+        },
+        {
+          "id": "s21b3",
+          "at": 3.4,
+          "seconds": 0.6,
+          "what": "手缩回",
+          "uses": [
+            "小周手"
+          ],
+          "after": [
+            "s21b2"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "贴在唐姐右耳，许总已接通",
+        "抽屉": "开着，橙机正面朝上，屏幕熄灭",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "贴在唐姐右耳，许总已接通",
+        "抽屉": "开着，橙机正面朝上，屏幕熄灭",
+        "蓝帘": "合着"
+      },
+      "entry_en": "The phone is back at Tang's right ear. The orange phone stays dark.",
+      "motion": "一只手从帘后探向杯把。唐姐一抬眼，那只手就退回去。",
+      "sound_short": "帘后的人不出声。"
+    },
+    {
+      "start": 84,
+      "end": 88.5,
+      "camera": "切到唐姐正面的近景，摄影机停住。与第一通电话相同的构图，这次她直看着前方。",
+      "action": "她用平常聊天的声音把话说完。等半拍，不等那头回答就把手机拿下来按断。",
+      "sound": "两分钟三个字说得和许总开场一样轻。没有配乐垫起情绪。",
+      "short": "唐姐看向门口。",
+      "visual_en": "Tang answers with a steady look and ends the call before the other person can reply.",
+      "beats": [
+        {
+          "id": "s22b1",
+          "at": 0,
+          "seconds": 3.5,
+          "what": "轻轻重复上司的口头禅",
+          "uses": [
+            "唐姐嘴"
+          ],
+          "speaker": "唐姐",
+          "line": "昨天那两分钟，她干到了天亮。",
+          "identity": {
+            "唐姐声线": "年轻女中音"
+          },
+          "reaction": "她说完就挂断。"
+        },
+        {
+          "id": "s22b2",
+          "at": 3.5,
+          "seconds": 1,
+          "what": "放下手机挂断",
+          "uses": [
+            "唐姐右手"
+          ],
+          "after": [
+            "s22b1"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "贴在唐姐右耳，许总已接通",
+        "抽屉": "开着，橙机正面朝上，屏幕熄灭",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "已挂断，握在唐姐手里",
+        "抽屉": "开着，橙机正面朝上，屏幕熄灭",
+        "蓝帘": "合着"
+      },
+      "entry_en": "The phone is back at Tang's right ear. The orange phone stays dark.",
+      "motion": "她望向门口，话一说完就放下手机挂断。",
+      "sound_short": ""
+    },
+    {
+      "start": 88.5,
+      "end": 92,
+      "camera": "回到最初的柜面高度。店门就在画左近处，摄影机留在原地。",
+      "action": "唐姐把小树的折角抹平，带着黑手机和那张票从画左走出店门。师傅朝她走的方向看了一眼。",
+      "sound": "门上风铃响，尾音延续到下个镜头。",
+      "short": "唐姐抹平票上的小树，带着完好的黑手机从左侧门口出去。门上的风铃响。",
+      "visual_en": "Tang smooths the paper tree and leaves through the door on the left with her working phone.",
+      "beats": [
+        {
+          "id": "s23b1",
+          "at": 0,
+          "seconds": 1,
+          "what": "抹平纸票",
+          "uses": [
+            "唐姐左手"
+          ],
+          "after": [
+            "s22b2"
+          ]
+        },
+        {
+          "id": "s23b2",
+          "at": 1,
+          "seconds": 2.5,
+          "what": "带票离店，门上风铃响",
+          "uses": [
+            "唐姐脚"
+          ],
+          "after": [
+            "s23b1"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "已挂断，握在唐姐手里",
+        "抽屉": "开着，橙机正面朝上，屏幕熄灭",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "已随唐姐离店",
+        "抽屉": "开着，橙机正面朝上，屏幕熄灭",
+        "蓝帘": "合着"
+      },
+      "entry_en": "The call is over. Tang holds the phone and the creased ticket.",
+      "motion": "她把票抹平，带着完好的手机从左侧离店，门上风铃轻轻晃动。",
+      "sound_short": ""
+    },
+    {
+      "start": 92,
+      "end": 96,
+      "camera": "沿风铃尾音切回帘边两杯茶，固定双人中景。师傅在右，留出身旁的空位。",
+      "action": "蓝帘从里面被拨开，刚才伸手拿茶的年轻女人探出头。她看着师傅，指尖搭在那只杯把上。师傅刚要开口就切黑。",
+      "sound": "风铃尾音在第一声爸之前消失。年轻女声清楚，与刚离开的唐姐区分开。",
+      "short": "风铃尾音落尽。蓝帘后探出一个年轻女人，手搭上刚才的杯把。",
+      "visual_en": "After Tang leaves, a young woman peers out from behind the curtain. She reaches for the same cup and looks at the repairman. Cut before he answers.",
+      "beats": [
+        {
+          "id": "s24b1",
+          "at": 0,
+          "seconds": 0.6,
+          "what": "探头",
+          "uses": [
+            "小周手"
+          ]
+        },
+        {
+          "id": "s24b2",
+          "at": 0.6,
+          "seconds": 2.8,
+          "what": "小声问，拿不定主意",
+          "uses": [
+            "小周嘴"
+          ],
+          "after": [
+            "s24b1"
+          ],
+          "speaker": "小周",
+          "line": "爸，那封辞职信，我还发吗？",
+          "identity": {
+            "小周声线": "轻而迟疑的年轻女声"
+          },
+          "reaction": "师傅嘴唇一动就切黑。"
+        },
+        {
+          "id": "s24b3",
+          "at": 3.4,
+          "seconds": 0.6,
+          "what": "欲言又止",
+          "uses": [
+            "师傅嘴"
+          ],
+          "after": [
+            "s24b2"
+          ]
+        }
+      ],
+      "in": {
+        "黑手机": "已随唐姐离店",
+        "抽屉": "开着，橙机正面朝上，屏幕熄灭",
+        "蓝帘": "合着"
+      },
+      "out": {
+        "黑手机": "已随唐姐离店",
+        "抽屉": "开着，橙机正面朝上，屏幕熄灭",
+        "蓝帘": "半开，小周露面"
+      },
+      "entry_en": "Tang is already outside. Two teacups remain beside the closed curtain.",
+      "motion": "帘子掀开半尺，年轻女人探头看师傅，一只手搭在杯把上。师傅嘴唇刚动就切黑。",
+      "sound_short": ""
+    }
+  ],
+  "style_visual": "写字楼门禁旁的维修铺，日光，写实冷幽默。黄外套唐姐在左，灰围裙师傅在右，柜台后是蓝帘和两杯茶。手机屏幕没有可读字。"
+}

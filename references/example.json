@@ -15,44 +15,75 @@
       "end": 4,
       "action": "剪刀停在袖边",
       "in": {
-        "动作": "未剪"
+        "剪刀": "刚靠近右袖",
+        "右袖": "未剪"
       },
       "out": {
-        "动作": "停剪"
+        "剪刀": "悬停",
+        "右袖": "未剪"
       },
       "beats": [
         {
           "at": 0,
           "seconds": 1,
-          "what": "张开剪刀"
+          "what": "张开剪刀",
+          "id": "s1b1",
+          "uses": [
+            "裁缝右手"
+          ]
         },
         {
           "at": 1,
           "seconds": 1,
-          "what": "缩手停剪"
+          "what": "缩手停剪",
+          "id": "s1b2",
+          "after": [
+            "s1b1"
+          ],
+          "uses": [
+            "女人右手"
+          ]
         },
         {
           "at": 2,
           "seconds": 2,
-          "what": "抬眼等待"
+          "what": "抬眼等待",
+          "id": "s1b3",
+          "after": [
+            "s1b2"
+          ],
+          "uses": [
+            "裁缝视线"
+          ]
         }
-      ]
+      ],
+      "short": "近景，银剪刚张开，她猛地往袖里缩手。剪刀悬停，移焦看裁缝抬眼。",
+      "visual_en": "Close on open shears by the right cuff. Her hand retreats into the sleeve. The shears freeze. Focus shifts to the tailor as he looks up.",
+      "sound": "剪刀轴与衣料摩擦。",
+      "entry_en": "The shears approach her uncut right cuff.",
+      "motion": "贴近右袖。银剪刚张开，她猛地把手缩进袖筒。剪刀悬停，移焦到裁缝抬起的眼睛。"
     },
     {
       "start": 4,
       "end": 8,
       "action": "她改了主意",
       "in": {
-        "动作": "停剪"
+        "剪刀": "悬停",
+        "右袖": "未剪"
       },
       "out": {
-        "动作": "放下"
+        "剪刀": "已平放桌上",
+        "右袖": "未折"
       },
       "beats": [
         {
           "at": 0,
           "seconds": 0.5,
-          "what": "看袖子"
+          "what": "看袖子",
+          "id": "s2b1",
+          "uses": [
+            "女人视线"
+          ]
         },
         {
           "at": 0.5,
@@ -64,30 +95,55 @@
           ],
           "identity": {
             "女人声线": "女"
-          }
+          },
+          "id": "s2b2",
+          "after": [
+            "s2b1"
+          ],
+          "speaker": "女人",
+          "reaction": "她说完，他才合拢剪刀放下。"
         },
         {
           "at": 3.0,
           "seconds": 1,
-          "what": "放下剪刀"
+          "what": "放下剪刀",
+          "id": "s2b3",
+          "after": [
+            "s2b2"
+          ],
+          "uses": [
+            "裁缝右手"
+          ]
         }
-      ]
+      ],
+      "short": "固定双人中景，女人抬头商量。",
+      "visual_en": "A locked two-shot. She glances up to ask a question. Only when she finishes does he close the shears and rest them on the counter.",
+      "sound": "等她说完才有剪刀落桌声。",
+      "entry_en": "The shears hover just short of the fabric.",
+      "motion": "固定双人中景。她抬头询问。他等她说完才合上剪刀，刀尖转向右侧，放平在桌上。",
+      "sound_short": "金属轻碰桌面。"
     },
     {
       "start": 8,
       "end": 12,
       "action": "裁缝看出尺寸不对",
       "in": {
-        "动作": "放下"
+        "剪刀": "已平放桌上",
+        "右袖": "未折"
       },
       "out": {
-        "动作": "捏住"
+        "剪刀": "已平放桌上",
+        "右袖": "被捏住"
       },
       "beats": [
         {
           "at": 0,
           "seconds": 1,
-          "what": "捏出余量"
+          "what": "捏出余量",
+          "id": "s3b1",
+          "uses": [
+            "裁缝左手"
+          ]
         },
         {
           "at": 1,
@@ -99,24 +155,45 @@
           ],
           "identity": {
             "裁缝声线": "年长男"
-          }
+          },
+          "id": "s3b2",
+          "after": [
+            "s3b1"
+          ],
+          "speaker": "裁缝",
+          "reaction": "指尖停半秒。"
         },
         {
           "at": 3.5,
           "seconds": 0.5,
-          "what": "等待"
+          "what": "等待",
+          "id": "s3b3",
+          "after": [
+            "s3b2"
+          ],
+          "uses": [
+            "裁缝视线"
+          ]
         }
-      ]
+      ],
+      "short": "镜头沿裁缝视线下摇至左手捏起的布料。",
+      "visual_en": "A downward tilt follows his gaze to his left hand pinching the excess cloth. He holds it up for her to see.",
+      "sound": "自行车铃由近及远。",
+      "entry_en": "The closed shears are on the table. The cuff is still unfolded.",
+      "motion": "从他抬起的眼睛下摇到左手。手指捏起多余布料，镜头在布边停住。",
+      "sound_short": "自行车铃由近及远。"
     },
     {
       "start": 12,
       "end": 16,
       "action": "女人解释",
       "in": {
-        "动作": "捏住"
+        "剪刀": "已平放桌上",
+        "右袖": "被捏住"
       },
       "out": {
-        "动作": "捏住"
+        "剪刀": "已平放桌上",
+        "右袖": "被捏住"
       },
       "beats": [
         {
@@ -129,58 +206,105 @@
           ],
           "identity": {
             "女人声线": "女"
-          }
+          },
+          "id": "s4b1",
+          "speaker": "女人",
+          "reaction": "话落才瞥一眼试衣帘。"
         },
         {
           "at": 3,
           "seconds": 1,
-          "what": "望向帘子"
+          "what": "望向帘子",
+          "id": "s4b2",
+          "after": [
+            "s4b1"
+          ],
+          "uses": [
+            "女人视线"
+          ]
         }
-      ]
+      ],
+      "short": "从裁缝肩后推近。女人低头看右袖。",
+      "visual_en": "An over-the-shoulder view of the woman. Ease closer as she explains. Only then do her eyes flick toward the curtain.",
+      "sound": "说完留一秒底噪。",
+      "entry_en": "The tailor pinches a fold of uncut cloth. The shears lie on the table.",
+      "motion": "从裁缝肩后轻推向女人。她垂眼看自己的右袖，说完才朝合拢的布帘瞥一眼。",
+      "sound_short": "留一秒底噪。"
     },
     {
       "start": 16,
       "end": 20,
       "action": "裁缝换工具",
       "in": {
-        "动作": "捏住"
+        "剪刀": "已平放桌上",
+        "右袖": "被捏住"
       },
       "out": {
-        "动作": "拿针"
+        "剪刀": "已推到一边",
+        "右袖": "未折，针已拿起"
       },
       "beats": [
         {
           "at": 0,
           "seconds": 1,
-          "what": "松手"
+          "what": "松手",
+          "id": "s5b1",
+          "uses": [
+            "裁缝左手"
+          ]
         },
         {
           "at": 1,
           "seconds": 1,
-          "what": "推远剪刀"
+          "what": "推远剪刀",
+          "id": "s5b2",
+          "after": [
+            "s5b1"
+          ],
+          "uses": [
+            "裁缝右手"
+          ]
         },
         {
           "at": 2,
           "seconds": 2,
-          "what": "拿起穿好线的针"
+          "what": "拿起穿好线的针",
+          "id": "s5b3",
+          "after": [
+            "s5b2"
+          ],
+          "uses": [
+            "裁缝右手"
+          ]
         }
-      ]
+      ],
+      "short": "桌面特写。他左手松开布，右手把剪刀推开，捏起带白线的针。焦点由刀背移向线。",
+      "visual_en": "A tabletop close-up. He releases the fabric, pushes the closed shears aside and picks up a threaded needle.",
+      "sound": "金属轻擦，线轴滚动。",
+      "entry_en": "His left hand still holds the extra fabric, the shears on the table.",
+      "motion": "桌面特写。他左手松开布，右手把剪刀推开，捏起带白线的针。焦点由刀背移向线。"
     },
     {
       "start": 20,
       "end": 24,
       "action": "帘后有人",
       "in": {
-        "动作": "拿针"
+        "剪刀": "已推到一边",
+        "右袖": "未折，针已拿起"
       },
       "out": {
-        "动作": "未落针"
+        "剪刀": "已推到一边",
+        "右袖": "折好，针未落下"
       },
       "beats": [
         {
           "at": 0,
           "seconds": 1,
-          "what": "折袖"
+          "what": "折袖",
+          "id": "s6b1",
+          "uses": [
+            "裁缝左手"
+          ]
         },
         {
           "at": 1,
@@ -192,15 +316,39 @@
           ],
           "identity": {
             "父亲声线": "中年男"
-          }
+          },
+          "id": "s6b2",
+          "after": [
+            "s6b1"
+          ],
+          "speaker": "父亲",
+          "reaction": "尾字落下，两人才同时转头。针悬着，帘子没开。"
         },
         {
           "at": 3,
           "seconds": 1,
-          "what": "转头停针"
+          "what": "转头停针",
+          "id": "s6b3",
+          "after": [
+            "s6b2"
+          ],
+          "uses": [
+            "两人视线"
+          ]
         }
-      ]
+      ],
+      "short": "双人中景。他把右袖往里折。",
+      "visual_en": "A two-shot with the closed curtain between them. He folds the right cuff inward. The needle hovers. Both turn to the curtain at the same instant.",
+      "sound": "帘后男声结束后，帘环轻响。",
+      "entry_en": "He holds a threaded needle above the unfolded cuff. The shears have been pushed aside.",
+      "motion": "固定双人景。裁缝折好右袖，针尖悬空，两人静止两秒后同时回头看帘子。针没有落下。",
+      "sound_short": "帘环轻响。"
     }
   ],
-  "prompt": "写实短片《袖口》，裁缝店内，16:9 横屏，24 秒，六镜。女人穿深灰西装站在画左，老裁缝在画右。窗光从左侧照入，摄影机留在柜台南侧。全程只改右袖，左袖保持原长。普通话同期声，无字幕，无配乐。\n\n【镜1｜段内 00–04 秒｜全片 00:12–00:16】\n构图／运镜　从右袖口贴近拍，银色剪刀横在下沿。\n画面　剪刀刚张开，女人忽然把手缩进袖筒。刀尖停在离布料两指远的位置。老裁缝抬眼。\n声音　剪刀轴轻响，紧接着一声衣料摩擦。\n\n【镜2｜段内 04–08 秒｜全片 00:16–00:20】\n构图／运镜　切同侧双人中景，袖口留在两人之间。\n画面　女人看着过长的袖子，抬头询问。老裁缝听完把剪刀放平。\n声音　女人试探地问“能不能别剪，往里折？”剪刀轻碰桌面。\n\n【镜3｜段内 08–12 秒｜全片 00:20–00:24】\n构图／运镜　沿老裁缝的视线下摇，停在被袖口完全遮住的手指。\n画面　他用拇指和食指捏出多余的长度，等她解释。\n声音　老裁缝低声说“这得折进去半截啊。”窗外自行车铃由近及远。\n\n【镜4｜段内 12–16 秒｜全片 00:24–00:28】\n构图／运镜　从他肩后缓推至女人脸上，听到最后一个字才停。\n画面　她的眼睛一直落在袖口，话说完才往试衣帘那边看。\n声音　女人轻声说“明天我爸还得穿它送我。”留出一秒室内底噪。\n\n【镜5｜段内 16–20 秒｜全片 00:28–00:32】\n构图／运镜　固定桌面近景，剪刀在前，白线在后。\n画面　老裁缝松手，把剪刀推远，拿起已经穿好白线的针。焦点跟着线头离开桌面。\n声音　金属刮过木桌，线轴滚了半圈。\n\n【镜6｜段内 20–24 秒｜全片 00:32–00:36】\n构图／运镜　回到双人中景，画面中央的试衣帘保持合拢。\n画面　他将右袖向内折好。帘后突然传来男人的声音。两人同时转头，针悬在布面上，没扎下去。\n声音　帘后男声笑着问“谁说我答应借了？”说完只听见挂帘环轻碰。"
+  "prompt": "写实短片《袖口》，裁缝店内，16:9 横屏，24 秒，六镜。女人穿深灰西装站在画左，老裁缝在画右。窗光从左侧照入，摄影机留在柜台南侧。全程只改右袖，左袖保持原长。普通话同期声，无字幕，无配乐。\n\n【镜1｜段内 00–04 秒｜全片 00:12–00:16】\n构图／运镜　从右袖口贴近拍，银色剪刀横在下沿。\n画面　剪刀刚张开，女人忽然把手缩进袖筒。刀尖停在离布料两指远的位置。老裁缝抬眼。\n声音　剪刀轴轻响，紧接着一声衣料摩擦。\n\n【镜2｜段内 04–08 秒｜全片 00:16–00:20】\n构图／运镜　切同侧双人中景，袖口留在两人之间。\n画面　女人看着过长的袖子，抬头询问。老裁缝听完把剪刀放平。\n声音　女人试探地问“能不能别剪，往里折？”剪刀轻碰桌面。\n\n【镜3｜段内 08–12 秒｜全片 00:20–00:24】\n构图／运镜　沿老裁缝的视线下摇，停在被袖口完全遮住的手指。\n画面　他用拇指和食指捏出多余的长度，等她解释。\n声音　老裁缝低声说“这得折进去半截啊。”窗外自行车铃由近及远。\n\n【镜4｜段内 12–16 秒｜全片 00:24–00:28】\n构图／运镜　从他肩后缓推至女人脸上，听到最后一个字才停。\n画面　她的眼睛一直落在袖口，话说完才往试衣帘那边看。\n声音　女人轻声说“明天我爸还得穿它送我。”留出一秒室内底噪。\n\n【镜5｜段内 16–20 秒｜全片 00:28–00:32】\n构图／运镜　固定桌面近景，剪刀在前，白线在后。\n画面　老裁缝松手，把剪刀推远，拿起已经穿好白线的针。焦点跟着线头离开桌面。\n声音　金属刮过木桌，线轴滚了半圈。\n\n【镜6｜段内 20–24 秒｜全片 00:32–00:36】\n构图／运镜　回到双人中景，画面中央的试衣帘保持合拢。\n画面　他将右袖向内折好。帘后突然传来男人的声音。两人同时转头，针悬在布面上，没扎下去。\n声音　帘后男声笑着问“谁说我答应借了？”说完只听见挂帘环轻碰。",
+  "offset": 12,
+  "style": "写实短片《袖口》，裁缝店内，16:9 横屏，女人穿深灰西装站在画左，老裁缝在画右。窗光从左侧照入，摄影机留在柜台南侧。全程只改右袖，左袖保持原长。普通话同期声，无字幕，无配乐。",
+  "style_short": "16:9，明亮写实裁缝店，穿宽大深灰西装的女儿在左，老裁缝在右，身后灰蓝帘始终闭合。只动右袖。无字幕无配乐，保留同期声。",
+  "style_en": "Daylit tailor shop. The woman in an oversized charcoal suit stays on the left, the older tailor on the right. A blue curtain stays closed behind them. Only her right cuff is altered.",
+  "style_visual": "日光裁缝铺。左边女人穿宽大深灰西装，右边是年长裁缝，灰蓝布帘合拢。全程只动右袖。"
 }

@@ -1,23 +1,36 @@
 # AI 导演 · ai-director
 
-把中文短剧从一句梗概或定稿推进到可拍分镜、视频生成提示词和逐镜验收。适合 Codex、Antigravity 及能加载 `SKILL.md` 的助手。可独立使用，也能与 `super-ai-scriptwriter` 交接。
+把中文短剧写成能拍的分镜，再按实际模型入口整理提示词。适用于 Codex、Antigravity 和支持 `SKILL.md` 的助手。可以独立使用，也可以接续 `super-ai-scriptwriter` 的定稿。
 
-**先看《袖口》 · [完整提示词](references/long.md) / [精简对照](references/example.md) / [时间预算](references/example.json)**
+> 唐姐把亮着的手机推过去。“师傅，能把我手机修坏吗？”
+>
+> 师傅看了一眼钟。“坏到几点？”
 
-女儿偷偷改父亲的西装。最后四秒，折袖用一秒，帘后一句话用两秒，剩一秒给两人回头。针没有落下，下一镜就从这里接。
+[看完 96 秒原创短剧《坏到几点》](examples/repair.md) · [看一段 1941 字符的完整导演稿](references/long.md) · [对照 21 个模型入口](references/models.md) · [查看 17 个 GitHub 仓库的参考案例](references/cases.md)
 
-## 按问题查方法
+## 一句台词能不能拍得完
 
-|遇到的问题|可以直接用的资料|
+《坏到几点》第 18 镜只有 5 秒。唐姐用自己的黑手机打给下属，桌上的橙手机响了。师傅当面接通，说“她手机坏了。”
+
+|镜内时间|要拍到的事|
 |---|---|
-|镜头写得很炫，观众看不清动作|[40 种运镜与失败替代拍法](references/camera.md) · [机位、灯光与声音](references/look.md)|
-|演员像在赶台词，笑点被剪没了|[微表演、群戏与喜剧](references/performance.md) · [八种剪法和时间算例](references/editing.md)|
-|不同平台对同一句提示词反应不同|[输入方式对照与返工](references/production.md) · [提示词改写](references/prompt.md)|
-|想减少生成次数又不能截断动作|[离线分段规划](references/check.md) · [样片复盘与成本表](references/review.md)|
+|0–2 秒|重拨、亮屏、铃响、接通。两机同框|
+|2–3.7 秒|师傅望着唐姐，对橙机说完整句|
+|3.7–5 秒|她收起笑，继续看着他。最后 0.6 秒用拇指挂断|
+
+反应与挂断可重叠，听懂之前不能先变脸。检查器能核对填入的先后关系和时长。演员是否说得自然、观众是否听懂，要试读和看片。
+
+## 三种直接用法
+
+- **分镜**　`$ai-director 把下面一场戏拆为 24 秒。对白不改，写出镜头何时开始动、在哪里停，逐镜计算动作和反应时间。`
+- **锐评与修改**　`$ai-director 找出这场喜剧最难看懂的一拍，解释缺了什么画面，保留原笑点改一版。先给文字稿。`
+- **换模型**　`$ai-director 用这份分镜分别写方舟 Seedance 2.0 和 2.5 的输入。台词逐字保留，尽量少生成。把不能兼容的条件挑出来。`
+
+也可以直接用自然语言点名“AI 导演”。要联合创作时先让已安装的超级 AI 编剧写定人物动机、代价和不可改项，再由导演接管分镜。未安装时使用[内置分场卡](references/story.md)。
 
 ## 安装
 
-以下命令适用于 macOS 或 Linux。选择对应客户端的目录，已安装同名技能时先检查旧版本，避免覆盖项目定制。
+macOS 或 Linux 选择对应客户端的目录执行一条。先检查是否有同名定制版，已有跨客户端映射时只安装一次。
 
 ```sh
 # Codex
@@ -27,38 +40,44 @@ git clone https://github.com/wangjianyiuzi-collab/ai-director.git ~/.agents/skil
 git clone https://github.com/wangjianyiuzi-collab/ai-director.git ~/.gemini/antigravity/skills/ai-director
 ```
 
-若客户端使用其他技能目录，将仓库根目录作为一个名为 ai-director 的子目录放入，确保其下直接包含 SKILL.md。已有共享目录映射时只装一次。新开会话后在技能列表确认。更新时在安装目录执行 `git pull --ff-only`。
+若客户端使用其他目录，将整个仓库放在其技能目录下的 `ai-director/`，保证下一级直接可见 `SKILL.md`。新开会话后在技能列表确认。更新时在安装目录执行 `git pull --ff-only`。也可只阅读示例，无需安装。
 
-## 三种用法
+## 同一份剧本换入口会怎样
 
-**定稿转分镜**　`$ai-director 把下面一场戏拆成24秒分镜。台词不动，标出谁先发现异常、切在哪个动作、哪里留出反应时间。`
+下表是保留[《袖口》](references/example.md)六个 4 秒镜头的离线排段。数字只统计计划生成次数，未计算重试与费用。适用条件和官方链接见[模型依据](references/models.md)。另有[两份剧本的 42 组离线结果](tests/scenarios.md#两份样例的离线结果)。
 
-**联合创作**　`/ai-director /super-ai-scriptwriter 一位裁缝发现客人穿错了西装。写一场戏，再交给导演输出逐镜提示词。` 需要另装同名编剧技能。未安装时可只调用导演，使用内置[分场卡](references/story.md)。
+|指定入口|结果|不同之处|
+|---|---|---|
+|方舟 Seedance 2.5 新生成|1 × 24 秒|按段内时间写，保留对白|
+|方舟 Seedance 2.0 新生成|2 × 12 秒|按镜头先后写，每段交代起幅|
+|万相 3.0 带 6 秒与 4 秒视频参考|2 × 12 秒|单次输出剩余上限 20 秒|
+|Google Cloud Veo 3.1 参考图|3 × 8 秒|英文画面稿，中文对白另列|
+|Runway 接入的可灵 3.0 Standard 自定义分镜|2 × 12 秒|输出两组 `providerSettings`，各含三镜|
+|海螺 2.3 图生 1080P|原剪点无解|第一个 6 秒落在镜头中间。允许改剪点才用[八镜方案](references/models.md)|
 
-**诊断**　`只用 AI 导演检查这份时间线，按原速找出最赶的镜头，列出可以并行和必须串行的动作。先别改稿。`
+### 复现
 
-## 离线检查
-
-进入仓库根目录。检查器仅使用 Python 3.9+ 标准库，无需 API 密钥。阅读和编写分镜不依赖 Python。
+进入仓库根目录。下面只使用 Python 3.9+ 标准库，不需要密钥，不生成视频或音频。
 
 ```sh
-python3 scripts/audit.py references/example.json
-python3 scripts/plan.py references/example.json --seconds 8 10
-python3 tests/verify.py
-python3 tests/test_director.py
+python3 scripts/audit.py examples/repair.json
+python3 scripts/plan.py references/example.json --profile wan-3.0-ref-video --input-video-seconds 6 4
+python3 scripts/export.py examples/repair.json --profile seedance-2.5 --part 3
+python3 scripts/export.py examples/repair.json --audio
 ```
 
-样例应得到 24 秒、6 镜、零硬冲突，并保留整集待核提醒。复制 JSON，按[字段说明](references/check.md)替换自己的数据。也可执行 `python3 scripts/audit.py - < plan.json`。退出码 0 仍需看 review，1 表示检出冲突，2 表示输入错误。第一套测试包含片段、模拟整集和 17 个反例。第二套测试核对长短稿、资源引用、边界约束和最少分段。分段示例把 24 秒排为三次 8 秒，输出累计切点 [8,16,24]。
+第一条应得到 96 秒、24 镜、19 句对白估时。第二条给出两次各 12 秒。第三条只导出揭晓两部手机关系的段落。去掉 `--profile seedance-2.5` 可以查看同段的机位、镜内时间和声画交接。已有项目可从[时间线样本](references/example.json)和[字段说明](references/check.md)开始。每个动作和短句由作者或助手写入，脚本负责核对与排版，不能从空时间表猜出表演。
 
-## 工作流
+## 按问题阅读
 
-|阶段|参考|交付|
-|---|---|---|
-|剧情与交接|[七条硬规则](SKILL.md) · [分场卡](references/story.md)|不可改项、动机、代价、未解问题|
-|导演调度|[分镜方法](references/direction.md)|空间方位、视线、动作、反应与切点|
-|生成准备|[提示词写法](references/prompt.md)|分段正文、参考素材分工、声音与接续|
-|验收|[检查器](scripts/audit.py) · [复盘](references/review.md)|时间冲突、连戏风险、重做范围|
+|遇到的问题|方法与实例|
+|---|---|
+|剧情没内容，反转靠解释|[七条硬规则与任务入口](SKILL.md) · [人物选择和反转](references/story.md)|
+|镜头炫，观众却看不清|[场面调度](references/direction.md) · [40 种运镜及替代方案](references/camera.md) · [焦点、声音与光线](references/look.md)|
+|人物像赶台词，笑点不落地|[喜剧、群戏与动物表演](references/performance.md) · [剪辑和时间算例](references/editing.md)|
+|模型换了，提示词也要改|[同一镜的三种写法](references/prompt.md) · [制片与返工](references/production.md)|
+|要验证自己的改动|[创作复测题和测试命令](tests/scenarios.md) · [试播与成本记录](references/review.md)|
 
-仓库包含通用方法与原创练习，未打包私人知识库、外部编剧代码或生成模型。检查器只分析填入的时间与状态，无法自动判断成片质量或预测传播效果。素材绑定、生成与发布由用户在相应平台完成。
+公开版包含原创练习与通用方法，不含个人笔记、项目素材、外部编剧代码或模型权重。创作示例未经真实模型生成。API、产品界面与地区权限可能变化，提交前核对当前入口。
 
 [MIT License](LICENSE)

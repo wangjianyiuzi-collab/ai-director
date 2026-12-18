@@ -1,31 +1,105 @@
 """Offline short-drama timeline checks. Seconds relative to the submitted plan."""
 
+import argparse
 import json
-import math
 import re
 import sys
-from pathlib import Path
+
+if __package__:
+    from .contracts import (
+        EPS,
+        allowed,
+        asset_list,
+        limits,
+        num,
+        read_json,
+        text,
+        validate,
+    )
+    from .evidence import check_prompt, check_story
+    from .profiles import add_profile_arguments, apply_options, profile_checks
+else:
+    from contracts import (
+        EPS,
+        allowed,
+        asset_list,
+        limits,
+        num,
+        read_json,
+        text,
+        validate,
+    )
+    from evidence import check_prompt, check_story
+    from profiles import add_profile_arguments, apply_options, profile_checks
 
 
-def num(x):
-    if type(x) not in (int, float) or not math.isfinite(x) or x < 0:
-        raise ValueError("时间必须是非负有限数")
-    return x
+def check_dialogue(e, locks, cps, name, errors, review):
+    identity = e.get("identity", {})
+    mouths = [k[:-1] for k in e.get("uses", []) if k.endswith("嘴")]
+    speaker = e.get("speaker") or (mouths[0] if len(mouths) == 1 else None)
+    if not speaker:
+        review.append(name + " 未标注说话人")
+    elif mouths and (speaker not in mouths or len(mouths) > 1):
+        errors.append(name + " 说话人与嘴部动作不符")
+    if not e.get("uses"):
+        review.append(name + " 未标注发声资源")
+    if not identity:
+        review.append(name + " 未绑定声线")
+    elif speaker:
+        key = speaker + "声线"
+        voices = [k for k in identity if k.endswith("声线")]
+        if (key in locks or voices) and voices != [key]:
+            errors.append(f"{name} 说话人 {speaker} 与所用声线不符")
+    if not e.get("measured"):
+        count = len(re.sub(r"[\W_]", "", e["line"]))
+        if count > e["seconds"] * cps + EPS:
+            review.append(
+                f"{name} 对白偏紧，{count}字分配{e['seconds']:g}秒，按估速约需{count / cps:.2f}秒，请试读"
+            )
 
 
-def audit(p):
+def check_cuts(p, errors):
+    cuts = p["segments"]
+    if not cuts:
+        raise ValueError("segments 应为非空数组")
+    lo, hi = limits(p)
+    lengths = p.get("lengths", [])
+    ends = {round(s["end"], 6): s for s in p["shots"]}
+    positions = {round(s["end"], 6): i for i, s in enumerate(p["shots"], 1)}
+    prev = 0
+    previous_shot = 0
+    for i, t in enumerate(cuts, 1):
+        t = num(t)
+        shot = ends.get(round(t, 6))
+        if t <= prev or t > p["duration"] + EPS or shot is None:
+            errors.append(f"段{i} 切点 {t:g} 秒不在有效镜尾")
+        elif shot.get("keep_next") and t < p["duration"] - EPS:
+            errors.append(f"段{i} 拆开了指定连拍镜头")
+        if shot is not None:
+            current_shot = positions[round(t, 6)]
+            if "max_shots" in p and current_shot - previous_shot > p["max_shots"]:
+                errors.append(f"段{i} 超过每段最多 {p['max_shots']} 镜")
+            previous_shot = current_shot
+        if not allowed(t - prev, lo, hi, lengths):
+            errors.append(f"段{i} 生成时长越界，{t - prev:g} 秒不在可选时长内")
+        prev = t
+    if abs(prev - p["duration"]) > EPS:
+        errors.append("分段未覆盖全片")
+    for end, shot in ends.items():
+        if shot.get("cut_after") and all(abs(t - end) > EPS for t in cuts):
+            errors.append(f"漏掉强制分段 {end:g} 秒")
+
+
+def audit(p, *, replan=False):
     errors = []
     review = []
-    eps = 1e-6
-    total = num(p["duration"])
-    if not total or not p["shots"] or p["scope"] not in ("episode", "excerpt"):
-        raise ValueError("检查 scope、duration、shots")
+    validate(p)
+    total = p["duration"]
+    ids = {}
+    dependencies = []
 
     def gap(a, b):
-        return abs(a - b) > eps
-
-    def need(s):
-        return isinstance(s, str) and bool(s.strip())
+        return abs(a - b) > EPS
 
     last = 0
     state = dict(p.get("initial", {}))
@@ -33,7 +107,6 @@ def audit(p):
     for k, v in state.items():
         if k in locks and v != locks[k]:
             errors.append("初始身份冲突 " + k)
-    boundaries = [0]
     rows = []
     for i, s in enumerate(p["shots"], 1):
         a, b = num(s["start"]), num(s["end"])
@@ -41,12 +114,12 @@ def audit(p):
         name = f"镜{i:02d}"
         if gap(a, last):
             errors.append(name + " 时间断开或重叠")
-        if d < 2 - eps or d > 5 + eps:
+        if d < 2 - EPS or d > 5 + EPS:
             errors.append(f"{name} 镜长{d:g}秒越界")
-        if not need(s.get("action")):
+        if not text(s.get("action")):
             review.append(name + " 缺画面")
         for k, v in s.get("in", {}).items():
-            if k in state and state[k] != v and not need(s.get("bridge", {}).get(k)):
+            if k in state and state[k] != v and not text(s.get("bridge", {}).get(k)):
                 errors.append(f"{name} 连戏 {k} {state[k]}→{v} 缺过渡")
             state[k] = v
         for key in ["in", "out"]:
@@ -60,31 +133,30 @@ def audit(p):
         events = s.get("beats", [])
         if not events:
             review.append(name + " 缺表演预算")
-        if "keep_next" in s and type(s["keep_next"]) is not bool:
-            raise ValueError("keep_next 应为布尔值")
         for e in events:
-            if not isinstance(e.get("uses", []), list):
-                raise ValueError("uses 应为数组")
-            if not need(e.get("what")):
+            if not text(e.get("what")):
                 review.append(name + " 缺动作说明")
             start = num(e["at"])
             span = num(e["seconds"])
             stop = start + span
-            if span <= 0 or stop > d + eps:
+            if span <= 0 or stop > d + EPS:
                 errors.append(name + " 动作或对白超时 " + str(e.get("what", "")))
-            if e.get("line") and not e.get("uses"):
-                review.append(name + " 未标注发声者")
-            if e.get("line") and not e.get("identity"):
-                review.append(name + " 未绑定声线")
-            for lane in e.get("uses", []):
+            if "id" in e:
+                if e["id"] in ids:
+                    errors.append(f"{name} 动作 ID 重复 {e['id']}")
+                ids[e["id"]] = (a + start, a + stop)
+            for key in e.get("after", []):
+                dependencies.append((name, e.get("what", ""), a + start, key))
+            if e.get("line"):
+                check_dialogue(e, locks, p.get("cps", 4), name, errors, review)
+            lanes = set(e.get("uses", []))
+            if e.get("speaker") and e.get("line"):
+                lanes.add(e["speaker"] + "嘴")
+            for lane in sorted(lanes):
                 for left, right in busy.get(lane, []):
-                    if min(right, stop) - max(left, start) > eps:
+                    if min(right, stop) - max(left, start) > EPS:
                         errors.append(name + " 同时占用 " + lane)
                 busy.setdefault(lane, []).append((start, stop))
-            if e.get("line") and not e.get("measured"):
-                chars = len(re.sub(r"[\W_]", "", e["line"]))
-                if chars > span * num(p.get("cps", 4)) + eps:
-                    review.append(name + " 对白偏紧，需试读")
             for k, v in e.get("identity", {}).items():
                 if k not in locks:
                     review.append(name + " 身份未在 locks 登记 " + k)
@@ -92,89 +164,62 @@ def audit(p):
                     errors.append(name + " 声线或形象冲突 " + k)
         rows.append(f"{name} {a:06.2f}–{b:06.2f}  {s.get('action', '')}")
         last = b
-        boundaries.append(b)
     if gap(last, total):
         errors.append("总时长不符")
-    if "segments" in p:
-        if not isinstance(p["segments"], list) or not p["segments"]:
-            raise ValueError("segments 应为非空数组")
-        lo, hi = map(num, p.get("range", [20, 30]))
-        if not lo or lo > hi:
-            raise ValueError("生成范围无效")
-        forbidden = [shot["end"] for shot in p["shots"][:-1] if shot.get("keep_next")]
-        last = 0
-        for j, b in enumerate(p["segments"], 1):
-            b = num(b)
-            if b <= last or b > total + eps or all(gap(b, x) for x in boundaries):
-                errors.append(f"段{j} 切点不在镜尾")
-            if any(not gap(b, x) for x in forbidden):
-                errors.append(f"段{j} 拆开了指定连拍镜头")
-            if b - last < lo - eps or b - last > hi + eps:
-                errors.append(f"段{j} 生成时长越界")
-            last = b
-        if gap(last, total):
-            errors.append("分段未覆盖全片")
-    if len(boundaries) > 1 and total < 2:
-        errors.append("片段不足2秒")
-    if p["scope"] == "episode":
-        h = p.get("hook", {})
-        if not need(h.get("what")) or num(h["at"]) > min(3, total):
-            errors.append("前3秒钩子缺失或过晚")
-        for key, limit, label in [("emotion", 30, "情绪波动"), ("turn", 90, "逆转")]:
-            times = (
-                [0]
-                + sorted(num(x["at"]) for x in p.get(key, []) if need(x.get("what")))
-                + [total]
+    for name, action, start, key in dependencies:
+        if key not in ids:
+            errors.append(f"{name} {action} 找不到前置动作 {key}")
+        elif start + EPS < ids[key][1]:
+            errors.append(
+                f"{name} {action} 开始早于 {key} 结束 {ids[key][1] - start:g} 秒"
             )
-            if (
-                any(t > total for t in times)
-                or max(y - x for x, y in zip(times, times[1:])) > limit + eps
-                or (total >= limit and len(times) == 2)
-            ):
-                errors.append(label + " 时间证据不足")
-        if "wins" not in p:
-            review.append("未列胜利场次")
-        for w in p.get("wins", []):
-            if not all(need(w.get(k)) for k in ["gain", "cost", "impact"]):
-                errors.append("胜利缺少所得、代价或后果")
-        if not need(p.get("cliffhanger")):
-            errors.append("缺集尾悬念")
-        pred = {
-            x["plot"].strip()
-            for x in p.get("deleted", [])
-            if need(x.get("plot")) and need(x.get("origin"))
-        }
-        if len(pred) < 5:
-            errors.append("已删走向或预测来源不足五种")
-    else:
-        review.append("局部片段，整集规则待核")
-    if "chars" in p and "prompt" not in p:
-        review.append("未提供正文，无法核查字数")
-    if "prompt" in p:
-        n = len(p["prompt"].strip())
-        if "chars" in p and not p["chars"][0] <= n <= p["chars"][1]:
-            errors.append(f"正文{n}字符越界")
-        for tag in set(re.findall(r"@(?:图片|音频|视频)\s*\d+", p["prompt"])):
-            if re.sub(r"\s+", "", tag) not in p.get("assets", []):
-                errors.append("缺引用 " + tag)
+    if p["shots"][-1].get("keep_next"):
+        if p["scope"] == "episode":
+            errors.append("末镜已到集尾，不能要求与下一镜连拍")
+        else:
+            review.append("末镜仍要求连拍，需与下一片段一起排段")
+    if "segments" in p and replan:
+        for cut in p["segments"]:
+            num(cut)
+    if "segments" in p and not replan:
+        check_cuts(p, errors)
+    check_story(p, ids, errors, review)
+    check_prompt(p, errors, review)
+    spoken = [e for s in p["shots"] for e in s.get("beats", []) if e.get("line")]
     return dict(
         seconds=total,
+        dialogue={
+            "estimated": sum(not e.get("measured") for e in spoken),
+            "measured": sum(bool(e.get("measured")) for e in spoken),
+        },
         shots=len(rows),
         errors=errors,
-        review=review,
+        review=list(dict.fromkeys(review)),
         board=rows,
         boundary="仅核对申报数据。语义、表演、预测是否实删、实际画音须人工验收。",
     )
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("path", help="时间线 JSON 或 -")
+    add_profile_arguments(parser)
+    parser.set_defaults(seconds=None, lengths=None)
+    opts = parser.parse_args()
     try:
-        src = sys.argv[1]
-        result = audit(
-            json.loads(
-                sys.stdin.read() if src == "-" else Path(src).read_text(encoding="utf8")
+        data = apply_options(read_json(opts.path), opts)
+        result = audit(data)
+        if opts.profile:
+            result["profile"] = opts.profile
+            if "segments" not in data:
+                result["review"].append("没有 segments，未核对模型生成段时长")
+            profile_checks(
+                opts.profile,
+                asset_list(data),
+                data.get("prompt"),
+                result["errors"],
+                result["review"],
             )
-        )
         print(json.dumps(result, ensure_ascii=False, indent=2))
         sys.exit(1 if result["errors"] else 0)
     except (
