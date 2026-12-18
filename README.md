@@ -8,6 +8,22 @@
 
 [看完 96 秒原创短剧《坏到几点》](examples/repair.md) · [看一段 1941 字符的完整导演稿](references/long.md) · [对照 21 个模型入口](references/models.md) · [查看 17 个 GitHub 仓库的参考案例](references/cases.md)
 
+## 从 15 秒样片开始
+
+**“坏到几点？”这句晚了约 1.6 秒才开口，镜头却只晚切了 0.21 秒。** 师傅问完，唐姐能在同一镜头里反应的时间从计划的 1.1 秒缩到约 0.31 秒。一次真实文生视频把这两种偏差区分开了。
+
+[四镜五句的实测对照](examples/repair-15.md) · [复制下一版提示词](examples/repair-15.md#下一版执行稿) · [用自己的剧本练习](references/execution.md)
+
+以下三条离线命令分别查看新版导演稿、输出可粘贴的五段式执行稿、复算旧片的实测偏差。模型、秒数、画幅另列。需要本地 JSON 清单时，将 `--execution` 换成 `--execution-json`。
+
+```sh
+python3 scripts/export.py examples/repair-15.json
+python3 scripts/export.py examples/repair-15.json --profile seedance-2.5 --execution
+python3 scripts/compare.py examples/repair-15-v1.json examples/repair-15-observed.json
+```
+
+这是独立开场。下方 96 秒整集沿用另一套节奏。复盘从人工标记计算，不会自动观看视频，也不会请求生成。
+
 ## 一句台词能不能拍得完
 
 《坏到几点》第 18 镜只有 5 秒。唐姐用自己的黑手机打给下属，桌上的橙手机响了。师傅当面接通，说“她手机坏了。”
@@ -78,6 +94,6 @@ python3 scripts/export.py examples/repair.json --audio
 |模型换了，提示词也要改|[同一镜的三种写法](references/prompt.md) · [制片与返工](references/production.md)|
 |要验证自己的改动|[创作复测题和测试命令](tests/scenarios.md) · [试播与成本记录](references/review.md)|
 
-公开版包含原创练习与通用方法，不含个人笔记、项目素材、外部编剧代码或模型权重。创作示例未经真实模型生成。API、产品界面与地区权限可能变化，提交前核对当前入口。
+公开版包含原创练习、通用方法和一条 15 秒样片的脱敏实测数据。个人笔记、原视频、外部编剧代码和模型权重未随仓库分发。样片的生成记录与人工测量只适用于对应版本。下一版稿和 96 秒整集未做整套生成验证。API、产品界面与地区权限可能变化，提交前核对当前入口。
 
 [MIT License](LICENSE)

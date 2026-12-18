@@ -5,9 +5,9 @@ import unicodedata
 from collections import Counter
 
 if __package__:
-    from .contracts import EPS, asset_list, asset_tags, num, text
+    from .contracts import EPS, asset_list, asset_tags, num, text, timeline_offset
 else:
-    from contracts import EPS, asset_list, asset_tags, num, text
+    from contracts import EPS, asset_list, asset_tags, num, text, timeline_offset
 
 
 def clean(value):
@@ -73,7 +73,8 @@ def check_story(p, ids, errors, review):
 
 
 HEADER = re.compile(
-    r"【镜(\d+)｜段内\s*([\d.]+)[–—-]([\d.]+)\s*秒｜全片\s*(\d+):([\d.]+)[–—-](\d+):([\d.]+)】"
+    r"【镜(\d+)｜(?:段内|本段)\s*([\d.]+)[–—-]([\d.]+)\s*秒[｜／]全片\s*"
+    r"(\d+):([\d.]+)[–—-](\d+):([\d.]+)(?:｜([^】\n]+))?】"
 )
 
 
@@ -101,11 +102,11 @@ def check_prompt(p, errors, review):
     if len(headers) != len(p["shots"]):
         errors.append("正文镜头数量与时间线不一致")
         return
-    offset = p.get("offset", 0)
+    offset = timeline_offset(p)
     base = 0
     cuts = p.get("segments", [])
     for i, (m, shot) in enumerate(zip(headers, p["shots"])):
-        k, a, b, sm, ss, em, es = m.groups()
+        k, a, b, sm, ss, em, es = m.groups()[:7]
         start, end = shot["start"], shot["end"]
         if any(abs(t - start) <= EPS for t in cuts):
             base = start

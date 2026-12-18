@@ -15,8 +15,10 @@ if __package__:
         seconds,
         text,
         timecode,
+        timeline_offset,
     )
     from .evidence import HEADER, check_prompt
+    from .execution import execution_prompt, settings
     from .plan import arguments, options
     from .profiles import profile_checks
     from .writing import adapt, audio_sheet, describe, wan_references
@@ -30,8 +32,10 @@ else:
         seconds,
         text,
         timecode,
+        timeline_offset,
     )
     from evidence import HEADER, check_prompt
+    from execution import execution_prompt, settings
     from plan import arguments, options
     from profiles import profile_checks
     from writing import adapt, audio_sheet, describe, wan_references
@@ -43,19 +47,33 @@ def body(shot, index):
             f"镜{index} 需填写 camera、action、sound。不能用时间表猜测拍法"
         )
     audio = [shot["sound"]]
+    actions = []
     for e in sorted(shot.get("beats", []), key=lambda event: event["at"]):
+        a, b = seconds(e["at"]), seconds(e["at"] + e["seconds"])
         if e.get("line"):
             if not text(e.get("speaker")) or not text(e.get("what")):
                 raise ValueError(f"镜{index} 对白需指定 speaker 和 what")
-            a, b = seconds(e["at"]), seconds(e["at"] + e["seconds"])
             audio.append(f"镜内 {a}–{b} 秒，{e['speaker']}（{e['what']}）“{e['line']}”")
-    return (
-        f"构图／运镜　{shot['camera']}\n画面　{shot['action']}\n声音　{''.join(audio)}"
+            if "hold" in e:
+                audio.append(f"句后至少留 {seconds(e['hold'])} 秒不切镜、不接话。")
+        elif text(e.get("what")):
+            actions.append(f"{a}–{b} 秒　{e['what'].rstrip('。')}。")
+    purpose = f"观众此刻知道什么　{shot['purpose']}\n" if shot.get("purpose") else ""
+    timing = "\n镜内动作　" + "".join(actions) if actions else ""
+    return purpose + (
+        f"构图／运镜　{shot['camera']}\n画面　{shot['action']}{timing}\n声音　{''.join(audio)}"
     )
 
 
 def title(index, a, b, start, offset):
     return f"【镜{index}｜段内 {seconds(a - start)}–{seconds(b - start)} 秒｜全片 {timecode(a + offset)}–{timecode(b + offset)}】"
+
+
+def authored_block(raw, headers, i):
+    camera = headers[i][8]
+    cue = f"构图／运镜　{camera}\n" if camera else ""
+    stop = headers[i + 1].start() if i + 1 < len(headers) else None
+    return cue + raw[headers[i].end() : stop].strip()
 
 
 def section(data, first, last, *, planning=False):
@@ -96,7 +114,7 @@ def section(data, first, last, *, planning=False):
         excerpt.pop(key, None)
     selected = excerpt["shots"][left:right]
     ids = {e["id"] for s in selected for e in s.get("beats", []) if "id" in e}
-    offset = data.get("offset", 0) + a
+    offset = timeline_offset(data) + a
     excerpt.update(
         scope="excerpt",
         duration=b - a,
@@ -126,11 +144,7 @@ def section(data, first, last, *, planning=False):
                 e["after"] = [x for x in e["after"] if x in ids]
         if headers:
             j = left + i
-            content = raw[
-                headers[j].end() : headers[j + 1].start()
-                if j + 1 < len(headers)
-                else None
-            ].strip()
+            content = authored_block(raw, headers, j)
             blocks.append(
                 title(first + i, shot["start"], shot["end"], start, offset)
                 + "\n"
@@ -143,8 +157,16 @@ def section(data, first, last, *, planning=False):
     return excerpt
 
 
-def render(data, proposal=None, chars=None, profile=None):
+def render(data, proposal=None, chars=None, profile=None, *, execution=False):
     """Return prompts and review flags. Never modify the caller's original clock."""
+    if execution and profile not in (None, "seedance-2.5", "seedance-2.5-flash"):
+        raise ValueError(
+            "五段执行稿适用于通用中文时间线或 Seedance 2.5。其他入口保留各自格式，请去掉 --execution"
+        )
+    if execution and data.get("prompt"):
+        raise ValueError(
+            "已有手写正文，不能静默替换。请先核对并将镜头写入结构化字段，在副本中移除 prompt"
+        )
     if profile and proposal is None:
         proposal = options(
             data,
@@ -177,7 +199,8 @@ def render(data, proposal=None, chars=None, profile=None):
         if checked["errors"]:
             raise ValueError("、".join(checked["errors"]))
     cuts = p.get("segments", [p["duration"]])
-    offset = p.get("offset", 0)
+    offset = timeline_offset(data)
+    p["offset"] = offset
     parts = []
     director = []
     errors = []
@@ -193,9 +216,7 @@ def render(data, proposal=None, chars=None, profile=None):
         a, b = shot["start"], shot["end"]
         header = title(i + p.get("first_shot", 1) - 1, a, b, start, offset)
         if headers:
-            block = raw[
-                headers[i - 1].end() : headers[i].start() if i < len(headers) else None
-            ].strip()
+            block = authored_block(raw, headers, i - 1)
         else:
             block = body(shot, i)
         if not block:
@@ -209,10 +230,21 @@ def render(data, proposal=None, chars=None, profile=None):
         suffix = f"结束画面　{describe(states)}。"
         prompt = "\n\n".join([prefix, *lines, suffix])
         director.append(prompt)
-        if profile:
+        if profile or execution:
             group = p["shots"][first - 1 : i]
-            prompt, visual = adapt(p, group, profile, entry)
-            if profile.startswith("veo-") and not text(group[0].get("entry_en")):
+            if execution:
+                settings(p, profile, b - start)
+                prompt = execution_prompt(
+                    p, group, entry, describe(states), report["review"]
+                )
+                visual = False
+            else:
+                prompt, visual = adapt(p, group, profile, entry)
+            if (
+                profile
+                and profile.startswith("veo-")
+                and not text(group[0].get("entry_en"))
+            ):
                 report["review"].append(f"镜{first} 缺 entry_en，请复查英文稿起幅")
             if visual:
                 report["review"].append(
@@ -231,7 +263,7 @@ def render(data, proposal=None, chars=None, profile=None):
                     + "、".join(sorted(lost))
                     + "，核对绑定与用途"
                 )
-            if not part_errors and profile.startswith("wan-3.0"):
+            if not part_errors and profile and profile.startswith("wan-3.0"):
                 prompt = wan_references(
                     prompt, active if "bindings" in p else None, report["review"]
                 )
@@ -265,8 +297,17 @@ def main():
     parser.add_argument(
         "--chars", nargs=2, type=int, metavar=("MIN", "MAX"), help="逐段核对正文字符数"
     )
-    parser.add_argument(
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument(
         "--audio", action="store_true", help="只导出原声台词与同期声清单"
+    )
+    output.add_argument(
+        "--execution", action="store_true", help="输出五段执行稿，设置另列"
+    )
+    output.add_argument(
+        "--execution-json",
+        action="store_true",
+        help="逐段输出 settings 与 prompt 的本地清单",
     )
     args = parser.parse_args()
     try:
@@ -293,14 +334,39 @@ def main():
                 window = cuts[args.part - 1 : args.part + 1]
             print(audio_sheet(data, window))
             return
-        parts, notes = render(data, proposal, args.chars, args.profile)
+        execution = args.execution or args.execution_json
+        parts, notes = render(
+            data, proposal, args.chars, args.profile, execution=execution
+        )
         if args.profile == "runway-kling3.0-multi":
             notes.append("仅导出各段 providerSettings。提交时另核模型 ID、画幅等参数")
         for message in notes:
             print("待核", message, file=sys.stderr)
-        if args.part is not None:
-            if not 1 <= args.part <= len(parts):
-                raise ValueError(f"--part 须在 1 到 {len(parts)} 之间")
+        if args.part is not None and not 1 <= args.part <= len(parts):
+            raise ValueError(f"--part 须在 1 到 {len(parts)} 之间")
+        if execution:
+            cuts = [0] + (proposal or data).get("segments", [data["duration"]])
+            records = [
+                {
+                    "part": i,
+                    "settings": settings(data, args.profile, cuts[i] - cuts[i - 1]),
+                    "prompt": body,
+                }
+                for i, body in enumerate(parts, 1)
+                if args.part is None or args.part == i
+            ]
+            if args.execution_json:
+                print(json.dumps(records, ensure_ascii=False, indent=2))
+            else:
+                for record in records:
+                    print(
+                        "单独设置",
+                        record["part"],
+                        json.dumps(record["settings"], ensure_ascii=False),
+                        file=sys.stderr,
+                    )
+                print("\n\n---\n\n".join(record["prompt"] for record in records))
+        elif args.part is not None:
             print(parts[args.part - 1])
         elif args.profile == "runway-kling3.0-multi" and len(parts) > 1:
             print(

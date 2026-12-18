@@ -133,6 +133,23 @@ def audit(p, *, replan=False):
         events = s.get("beats", [])
         if not events:
             review.append(name + " 缺表演预算")
+        # A reserved reaction stays in this shot. A look or prop movement
+        # may overlap it, a second speaker or a cut cannot consume it.
+        for cue in events:
+            if "hold" not in cue:
+                continue
+            end = num(cue["at"]) + num(cue["seconds"])
+            until = end + cue["hold"]
+            if until > d + EPS:
+                errors.append(f"{name} 句后留白超出镜尾 {until - d:g} 秒")
+            for other in events:
+                if other is cue or not other.get("line"):
+                    continue
+                left = num(other["at"])
+                if left < until - EPS and left + num(other["seconds"]) > end + EPS:
+                    errors.append(
+                        f"{name} {other['line']} 抢占了 {cue['line']} 的句后留白"
+                    )
         for e in events:
             if not text(e.get("what")):
                 review.append(name + " 缺动作说明")

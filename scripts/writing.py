@@ -4,10 +4,10 @@ import json
 import re
 
 if __package__:
-    from .contracts import asset_tags, seconds, text, timecode
+    from .contracts import asset_tags, seconds, text, timecode, timeline_offset
     from .profiles import PROFILES
 else:
-    from contracts import asset_tags, seconds, text, timecode
+    from contracts import asset_tags, seconds, text, timecode, timeline_offset
     from profiles import PROFILES
 
 
@@ -23,7 +23,7 @@ def audio_sheet(data, window=None):
     for i, shot in enumerate(data["shots"], data.get("first_shot", 1)):
         if window and not window[0] <= shot["start"] < window[1]:
             continue
-        origin = data.get("offset", 0) + shot["start"]
+        origin = timeline_offset(data) + shot["start"]
         if shot.get("sound"):
             lines.append(f"镜{i} {timecode(origin)}　{shot['sound']}")
         for e in dialogue(shot):
@@ -113,6 +113,8 @@ def adapt(data, shots, profile, entry=""):
                     cue += person + "说: " + e["line"] + " "
                 else:
                     cue += person + "“" + e["line"] + "”"
+                if "hold" in e:
+                    cue += f"说完留 {seconds(e['hold'])} 秒，不切镜、不接话。"
                 cue += e.get("reaction", "")
             cue += s.get("sound_short", s.get("sound", ""))
             if i == len(shots):

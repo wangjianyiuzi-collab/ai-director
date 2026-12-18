@@ -67,9 +67,9 @@ def validate(p):
         p,
         "时间线",
         {
-            dict: "initial locks hook",
             list: "shots segments wins emotion turn deleted lengths",
-            str: "scope prompt cliffhanger cliffhanger_beat style style_short style_en style_visual",
+            str: "scope prompt cliffhanger cliffhanger_beat style style_short style_en style_visual ratio constraints",
+            dict: "initial locks hook asset_roles",
         },
     )
     if (
@@ -102,7 +102,7 @@ def validate(p):
                 dict: "in out bridge",
                 list: "beats",
                 bool: "cut_after keep_next",
-                str: "action camera sound short motion visual_en entry_en sound_short exit_short",
+                str: "action camera sound short motion visual_en entry_en sound_short exit_short purpose first_frame transition",
             },
         )
         if "start" not in shot or "end" not in shot:
@@ -122,6 +122,8 @@ def validate(p):
             )
             if "at" not in e or "seconds" not in e:
                 raise ValueError(path + " 缺 at 或 seconds")
+            if "hold" in e and (not e.get("line") or not num(e["hold"])):
+                raise ValueError(path + " hold 只能为对白指定正数秒的句后留白")
             if "reaction" in e and not e.get("line"):
                 raise ValueError(path + " reaction 只能跟在对白后，动作单独填写 what")
             for key in ("id", "line", "speaker", "reaction"):
@@ -158,6 +160,29 @@ def seconds(t):
 def timecode(t):
     minutes, sec = divmod(round(t, 6), 60)
     return f"{int(minutes):02d}:{sec:09.6f}".rstrip("0").rstrip(".")
+
+
+def timeline_offset(data):
+    """Legacy excerpts may declare their origin once in the task preamble."""
+    raw = data.get("prompt", "")
+    if data.get("scope") != "excerpt" or "｜本段" not in raw:
+        return data.get("offset", 0)
+    m = re.search(
+        r"全片\s*(\d+):(\d+(?:\.\d+)?)\s*至\s*(\d+):(\d+(?:\.\d+)?)",
+        raw.partition("【镜")[0],
+    )
+    if not m:
+        return data.get("offset", 0)
+    start = int(m[1]) * 60 + float(m[2])
+    end = int(m[3]) * 60 + float(m[4])
+    if (
+        float(m[2]) >= 60
+        or float(m[4]) >= 60
+        or abs(data.get("offset", start) - start) > EPS
+        or abs(end - start - data["duration"]) > EPS
+    ):
+        raise ValueError("旧稿开头的全片时间与 offset 或 duration 不符")
+    return start
 
 
 def asset_tags(value):
